@@ -14,7 +14,7 @@ function image(photo,allowed,{thumb=false,alt='',hideSource=false}={}){
  const url=thumb?thumbURL(photo.url):photo.url.replace(/^(https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/\d+\/)original(\.(?:jpg|jpeg|png))$/i,'$1large$2');
  im.onerror=()=>{if(url!==photo.url&&im.src!==photo.url&&allowed()){im.src=photo.url;return;}frame.replaceChildren(E('span','Snímek není dostupný','lc-placeholder'));};
  frame.append(im);im.src=url;
- const c=E('figcaption',null,'lc-credit');c.append(photo.author+' · ',A(photo.licenseUrl,photo.license),' · ',A(photo.source,'zdroj'),photo.modified?' · upraveno':' · bez úprav');fig.append(c);
+ const c=E('figcaption',null,'lc-credit');c.append((photo.taxonLabel?photo.taxonLabel+' · ':'')+photo.author+' · ',A(photo.licenseUrl,photo.license),' · ',A(photo.source,'zdroj'),photo.modified?' · upraveno':' · bez úprav');fig.append(c);
  return fig;
 }
 function atlas(container,items,opt){
