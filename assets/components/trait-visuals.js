@@ -31,7 +31,7 @@ function landscape(svg,env,row,options={}){
   if(env.id==='yard'){for(let j=0;j<6;j++)add(svg,'path',{d:'M'+(x+20+j*38)+' '+(y+35+j%2*13)+'l8 3 -5 5 -10 -3Z',fill:'#a49d8a',opacity:.6});}
   const marks=Math.round(na/4),alien=Math.round(nx/4);for(let j=0;j<marks;j++){const xx=x+20+(j*47+11)%230,yy=y+57+(j*19)%58;add(svg,'path',{d:'M'+xx+' '+(yy+5)+'v-9m0 5l-4 -4m4 0l4 -4',stroke:'#466b43','stroke-width':1.5,fill:'none','stroke-linecap':'round',class:'colonizer-mark'});}
   for(let j=0;j<alien;j++){const xx=x+20+(j*41+5)%230,yy=y+50+(j*23+9)%68;add(svg,'circle',{cx:xx,cy:yy,r:4.7,fill:'#b96431',stroke:'#fff3df','stroke-width':1.1,class:'colonizer-mark'});}
-  add(svg,'rect',{x:x+7,y:y+5,width:w-14,height:22,rx:4,fill:'#f8f8ee',opacity:.96});add(svg,'text',{x:x+14,y:y+20,'font-size':13,'font-weight':700,fill:'#344d37'},p.name+(i===0?' · místo zavlečení':''));
+  add(svg,'text',{x:x+12,y:y+24,'font-size':15,'font-weight':700,fill:'#263e2b',stroke:'#edf1e8','stroke-width':2.5,'stroke-linejoin':'round','paint-order':'stroke'},p.name+(i===0?' · místo zavlečení':''));
   if(row){add(svg,'rect',{x:x+7,y:y+h-27,width:w-14,height:22,rx:4,fill:'#f8f8ee',opacity:.96});add(svg,'text',{x:x+14,y:y+h-12,'font-size':12,fill:'#7c3d1c'},'Nepůvodní: '+options.format(nx));add(svg,'text',{x:x+w-14,y:y+h-12,'font-size':12,fill:'#365c37','text-anchor':'end'},'Původní: '+options.format(na));}
  }
 }
