@@ -490,5 +490,288 @@ const THEORY_STUDY = {
     "review": "source-compared-draft",
     "source": "BiO 61 C/D, studijní text, kap. 5",
     "version": "2026-12-26"
+  },
+  "karas-obecny": {
+    "pages": [
+      55
+    ],
+    "recognition": "Vyšší zploštělé tělo, obvykle zlatohnědé; kolem úst nemá vousky. Rozlišení od karase stříbřitého vyžaduje více znaků.",
+    "habitat": "Mělké zarostlé tůně, mokřady a stojaté vody.",
+    "biology": "Původní všežravá kaprovitá ryba; vyhledává drobné živočichy u dna.",
+    "adaptation": "Dobře snáší nedostatek kyslíku, zejména za chladu. Nemůže však bezpečně přežít úplné vyschnutí nebo zmrznutí těla.",
+    "ecology": "Ohrožuje jej úbytek mokřadů a nepůvodní karas stříbřitý. Vhodné záchranné nádrže nemají invazní ani dravé ryby.",
+    "term": "Tolerance hypoxie",
+    "definition": "Schopnost přežívat nízkou dostupnost kyslíku.",
+    "question": "Jaké podmínky potřebuje záchranná nádrž pro karase obecného?",
+    "answer": "Mělkou vodu, bahnité dno, vegetaci a nepřítomnost invazních karasů a ideálně dravých ryb.",
+    "application": "Proč není vhodné do takové nádrže vysadit karase stříbřitého?",
+    "applicationAnswer": "Může původnímu karasovi konkurovat a přispívat k jeho úbytku.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "karas-stribrity": {
+    "pages": [
+      54,
+      55
+    ],
+    "recognition": "Zploštělé tělo, často stříbřité nebo šedé; od karase obecného jej nelze vždy spolehlivě odlišit jen podle barvy.",
+    "habitat": "Stojaté a pomalu tekoucí vody včetně městských nádrží.",
+    "biology": "Nepůvodní kaprovitá ryba s širokou tolerancí podmínek.",
+    "adaptation": "Snáší nedostatek kyslíku i určitou míru znečištění.",
+    "ecology": "Úspěšně se šíří a ohrožuje původní ryby, zvláště karase obecného.",
+    "term": "Invazní druh",
+    "definition": "Nepůvodní druh, který se v novém území šíří; v ochraně přírody sledujeme zejména jeho negativní dopady.",
+    "question": "Proč se karas stříbřitý uplatňuje v některých městských vodách?",
+    "answer": "Dobře snáší nepříznivé podmínky, například nízký obsah kyslíku.",
+    "application": "Znamená tolerance nedostatku kyslíku, že původní karas nemá žádnou šanci přežít?",
+    "applicationAnswer": "Ne; i karas obecný má vysokou toleranci hypoxie. Rozhodují i další podmínky a konkurence.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "slunecnice-pestra": {
+    "pages": [
+      54,
+      55
+    ],
+    "recognition": "Pestrá ryba s vysokým zploštělým tělem, ostnitou hřbetní ploutví a tmavou skvrnou na skřelovém výběžku.",
+    "habitat": "Prohřívané stojaté vody a zahradní jezírka.",
+    "biology": "Nepůvodní severoamerická ryba; samec hlídá hnízdo s jikrami.",
+    "adaptation": "Teplé mělké vody jí mohou vyhovovat; obrana hnízda pomáhá chránit potomstvo.",
+    "ecology": "Únik či vypuštění okrasných ryb může vést k invazi a konkurenci s původními druhy.",
+    "term": "Teritorialita",
+    "definition": "Obrana určitého prostoru před jinými jedinci.",
+    "question": "Proč může slunečnice napadat jiné ryby v blízkosti hnízda?",
+    "answer": "Brání území kolem jiker.",
+    "application": "Proč není vypuštění okrasné ryby do rybníka vhodné řešení?",
+    "applicationAnswer": "Nepůvodní druh se může uchytit a poškodit místní společenstvo.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "strevlicka-vychodni": {
+    "pages": [
+      54,
+      55
+    ],
+    "recognition": "Drobná protáhlá ryba s tmavým podélným pruhem, zejména u mladých jedinců.",
+    "habitat": "Mělké stojaté a pomalu tekoucí vody.",
+    "biology": "Nepůvodní všežravá ryba; přijímá drobné živočichy, může požírat jikry a plůdek.",
+    "adaptation": "Snáší i nízký obsah kyslíku.",
+    "ecology": "Konkurencí a predací může negativně ovlivnit původní druhy.",
+    "term": "Predace",
+    "definition": "Vztah, při němž predátor loví a konzumuje kořist.",
+    "question": "Jak může střevlička ovlivnit rozmnožování jiných ryb?",
+    "answer": "Může konzumovat jejich jikry nebo plůdek.",
+    "application": "Proč může být zavlečení do malé tůně obzvlášť problematické?",
+    "applicationAnswer": "V omezeném prostoru může výrazně ovlivnit drobné živočichy a rozmnožování původních ryb.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "colci": {
+    "pages": [
+      56,
+      58
+    ],
+    "recognition": "Ocasatí obojživelníci, ve vodní fázi někteří samci s hřbetním lemem; larvy mají vnější žábry.",
+    "habitat": "Tůně a jezírka s vodními rostlinami, mimo dobu rozmnožování také souš.",
+    "biology": "Samice klade jednotlivá vajíčka na vodní rostliny. Larvám se dříve objeví přední končetiny.",
+    "adaptation": "Vodní larvy využívají žábry, po proměně především plíce a kůži.",
+    "ecology": "Pro rozmnožování jsou vhodné nádrže s vegetací a ideálně bez ryb.",
+    "term": "Metamorfóza",
+    "definition": "Přeměna larvy na mladého jedince s odlišnou stavbou a způsobem života.",
+    "question": "Jak se liší vývoj končetin čolků od viditelného vývoje končetin pulců žab?",
+    "answer": "U čolků se nejprve objeví přední, u pulců žab zadní končetiny.",
+    "application": "Proč může odstranění vodních rostlin ohrozit čolky?",
+    "applicationAnswer": "Samice je využívají při kladení vajíček.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "mlok-skvrnity": {
+    "pages": [
+      56
+    ],
+    "recognition": "Černé tělo s výraznými žlutými skvrnami nebo pruhy.",
+    "habitat": "Především vlhké lesy s čistými vodními stanovišti pro larvy; není typickým městským druhem.",
+    "biology": "Dospělci žijí převážně na souši; samice našich populací klade do vody již vylíhlé larvy.",
+    "adaptation": "Vývoj larev je vázán na vodu, dospělci potřebují vlhké úkryty.",
+    "ecology": "Ztráta čistých vod a vlhkých lesních míst omezuje jeho výskyt.",
+    "term": "Larvální vývoj",
+    "definition": "Vývoj přes životní stadium odlišné od dospělce.",
+    "question": "V čem se rozmnožování mloka liší od většiny našich obojživelníků?",
+    "answer": "Samice vypouští do vody již vylíhlé larvy místo kladení vajíček.",
+    "application": "Proč samotný suchý park bez vhodné vody mlokovi nestačí?",
+    "applicationAnswer": "Larvy potřebují vodní prostředí.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "kunky": {
+    "pages": [
+      56,
+      57,
+      58
+    ],
+    "recognition": "Drobné žáby s nápadně zbarveným břichem; přesný vzhled závisí na druhu.",
+    "habitat": "Mělké vodní plochy, v městském prostředí jen místy.",
+    "biology": "Žáby s vodním larválním vývojem, dospělci tráví značnou část života u vody.",
+    "adaptation": "Využívají mělké nádrže; výstražné zbarvení břicha souvisí s obranou.",
+    "ecology": "Vhodné vodní plochy bez ryb mohou poskytovat bezpečnější místo pro vývoj pulců.",
+    "term": "Výstražné zbarvení",
+    "definition": "Nápadné znaky signalizující predátorovi nevýhodnost útoku.",
+    "question": "Proč jsou pro kuňky důležité mělké vodní plochy?",
+    "answer": "Potřebují vodu pro vývoj larev a často ji využívají i dospělci.",
+    "application": "Co může způsobit vysazení ryb do malé tůně s kuňkami?",
+    "applicationAnswer": "Ryby mohou požírat vajíčka či larvy a snižovat úspěšnost rozmnožování.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "ropucha-obecna": {
+    "pages": [
+      57,
+      58
+    ],
+    "recognition": "Zavalitá žába s bradavičnatou kůží, zpravidla hnědavá.",
+    "habitat": "Zahrady, parky, vlhké úkryty; rozmnožuje se ve vodě.",
+    "biology": "Loví bezobratlé včetně plžů; samice klade vajíčka v řetízcích.",
+    "adaptation": "Zahrady poskytují potravu a vlhké úkryty, zimuje v dutinách a děrách.",
+    "ecology": "Na jaře putuje k místům rozmnožování; silnice mohou představovat bariéru.",
+    "term": "Rozmnožovací migrace",
+    "definition": "Pravidelný přesun jedinců k místu rozmnožování.",
+    "question": "Proč může být ropucha na zahradě užitečná?",
+    "answer": "Loví řadu bezobratlých, včetně slimáků a plzáků.",
+    "application": "Proč může silnice mezi zahradou a rybníkem ohrozit populaci?",
+    "applicationAnswer": "Dospělci ji při jarní migraci musejí překonat.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "ropucha-zelena": {
+    "pages": [
+      57,
+      58
+    ],
+    "recognition": "Světlé tělo s nepravidelnými zelenými skvrnami, bradavičnatá kůže.",
+    "habitat": "Suchá městská místa, staveniště, rumiště; k rozmnožování využívá i hlubší kaluže.",
+    "biology": "Loví drobné bezobratlé; samci lákají samice hlasem u vody.",
+    "adaptation": "Je odolnější vůči suchu než ropucha obecná; využívá hmyz u lamp.",
+    "ecology": "Dočasné vodní plochy mohou umožnit rozmnožování, pokud nevyschnou příliš brzy.",
+    "term": "Dočasná vodní plocha",
+    "definition": "Nádrž, která existuje jen po část roku nebo po srážkách.",
+    "question": "Čím se liší vhodná místa k rozmnožování ropuchy zelené a obecné?",
+    "answer": "Zelená využívá i hlubší kaluže na staveništích či rumištích.",
+    "application": "Proč vyschnutí kaluže před proměnou pulců ohrožuje potomstvo?",
+    "applicationAnswer": "Pulci ještě potřebují vodní prostředí.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "rosnicka-zelena": {
+    "pages": [
+      56,
+      57,
+      58
+    ],
+    "recognition": "Drobná žába, často zelená, s přilnavými terčíky na prstech.",
+    "habitat": "Tůně a jezírka s vegetací; vysoká tráva a keře v okolí.",
+    "biology": "Rozmnožuje se ve vodě, dospělci loví bezobratlé i na vegetaci.",
+    "adaptation": "Přilnavé prsty pomáhají šplhat po listech a větvích.",
+    "ecology": "Kombinace vody a okolní vegetace poskytuje rozmnožovací místa i úkryty.",
+    "term": "Mikrohabitat",
+    "definition": "Malá část stanoviště s vlastními podmínkami a zdroji.",
+    "question": "Proč rosnička potřebuje vegetaci kolem vody?",
+    "answer": "Využívá ji k pohybu, úkrytu a lovu.",
+    "application": "Proč nestačí jen vybetonovaná nádrž bez zeleně?",
+    "applicationAnswer": "Chybějí vhodné břehy a vegetace, které rosničce poskytují úkryt a prostor k životu.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "skokani-hnedi-a-zeleni": {
+    "pages": [
+      56,
+      57,
+      58
+    ],
+    "recognition": "Žáby s dlouhými zadními končetinami; barevné znaky se liší podle druhu.",
+    "habitat": "Zelení skokani se často drží u vody, hnědí využívají také souš.",
+    "biology": "Rozmnožování je vázáno na vodu; pulci procházejí proměnou.",
+    "adaptation": "Silné zadní končetiny umožňují skok a plavání; životní nároky se mezi druhy liší.",
+    "ecology": "Městská voda potřebuje vhodné břehy a vegetaci; ideální jsou místa s nízkým rizikem predace rybami.",
+    "term": "Metamorfóza",
+    "definition": "Přeměna larválního těla na tělo mladého živočicha.",
+    "question": "Jaký je základní rozdíl mezi životem zelených a hnědých skokanů?",
+    "answer": "Zelení jsou zpravidla více vázáni na vodu, hnědí tráví více času na souši.",
+    "application": "Proč mají městská jezírka mít pozvolné břehy?",
+    "applicationAnswer": "Usnadňují obojživelníkům přístup do vody i návrat na souš.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "jesterka-obecna": {
+    "pages": [
+      31,
+      32,
+      33
+    ],
+    "recognition": "Čtyři končetiny, dlouhý ocas, samec v době rozmnožování často zelené boky.",
+    "habitat": "Slunné sušší okraje parků, zahrad a rumišť.",
+    "biology": "Vejcorodý plaz lovící bezobratlé; vajíčka klade do vhodného teplého substrátu.",
+    "adaptation": "Vyhřívá se na slunci; při napadení může odlomit část ocasu.",
+    "ecology": "Kompost a hromady větví mohou sloužit k vývoji vajíček či jako úkryty. Kočky představují riziko.",
+    "term": "Autotomie",
+    "definition": "Obranné oddělení části vlastního těla, například ocasu.",
+    "question": "Proč ještěrka při napadení může odlomit ocas?",
+    "answer": "Pohybující se odlomená část může zaměstnat predátora, zatímco ještěrka unikne.",
+    "application": "Je dorostlý ocas totožný s původním?",
+    "applicationAnswer": "Ne, vyztužuje jej chrupavčitá trubice místo původních obratlů a může mít jiné šupiny.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "slepys-krehky": {
+    "pages": [
+      31,
+      32,
+      33
+    ],
+    "recognition": "Beznohý ještěr s pohyblivými víčky; tělo je méně ohebné než u hadů.",
+    "habitat": "Parky, zahrady, hromady listí a dřeva, úkryty pod kameny.",
+    "biology": "Živí se žížalami, plži a dalšími bezobratlými; rodí živá mláďata.",
+    "adaptation": "Skrytý způsob života a možnost odlomit část ocasu snižují riziko napadení.",
+    "ecology": "Pomáhá regulovat početnost některých plžů; vyhovují mu klidné zahradní úkryty.",
+    "term": "Autotomie",
+    "definition": "Obranné oddělení části vlastního těla.",
+    "question": "Jak rozeznáš slepýše od hada?",
+    "answer": "Má pohyblivá oční víčka a odlišnou stavbu šupin i těla; je beznohý ještěr.",
+    "application": "Proč se slepýšovi nemůže odlomit ocas úplně u těla?",
+    "applicationAnswer": "U prvních ocasních obratlů chybí linie zlomu; důležité svaly musí zůstat zachovány.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
+  },
+  "uzovka-obojkova": {
+    "pages": [
+      31,
+      34
+    ],
+    "recognition": "Had s často žlutými či světlými skvrnami za hlavou; jejich výraznost je proměnlivá.",
+    "habitat": "Okolí jezírek a vod, zahrady s kompostem a úkryty.",
+    "biology": "Vejcorodý had; dospělci loví zejména obojživelníky a někdy jiné drobné živočichy.",
+    "adaptation": "Využívá teplo slunce i rozkladu v kompostu pro vývoj vajíček; může předstírat smrt.",
+    "ecology": "Přítomnost obojživelníků a úkrytů podporuje její výskyt; ohrožují ji i kočky.",
+    "term": "Tanatóza",
+    "definition": "Obranné předstírání smrti.",
+    "question": "Jak užovka využívá tanatózu?",
+    "answer": "Při ohrožení může přestat reagovat a napodobovat mrtvého jedince.",
+    "application": "Proč může být vhodný kompost u zahradního jezírka pro užovku výhodný?",
+    "applicationAnswer": "Jezírko poskytuje kořist a teplý kompost může umožnit vývoj vajíček.",
+    "review": "source-compared-draft",
+    "source": "BiO 61 C/D, studijní text, kap. 6.1.2 a 6.2",
+    "version": "2026-12-26"
   }
 };
