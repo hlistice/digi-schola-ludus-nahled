@@ -10,7 +10,7 @@ const gameIds=new Set(THEORY_GAMES.map(g=>g.id));
 const shared=typeof BIO_PHOTOS!=='undefined'?BIO_PHOTOS:[], photoMap=new Map();
 const photoKey=s=>String(s).normalize('NFC').trim().toLowerCase().replace(/\s*\((?:i |včetně |parohy)[^)]*\)/g,'');
 for(const p of shared){const name=p.id?.slice(p.id.indexOf(':')+1);if(name){const k=photoKey(name);if(photoMap.has(k))photoMap.set(k,null);else photoMap.set(k,p);}}
-function httpsHost(url,hosts){try{const u=new URL(url);return u.protocol==='https:'&&hosts.includes(u.hostname);}catch{return false;}}
+function httpsHost(url,hosts){const m=String(url).match(/^https:\/\/([a-z0-9.-]+)(?:\/|\?|#|$)/i);return !!m&&hosts.includes(m[1].toLowerCase());}
 function validPhoto(p){return p&&typeof p.author==='string'&&p.author.trim()&&typeof p.license==='string'&&/^(CC0|CC BY(?:-SA)?\s+|Public Domain)/i.test(p.license)&&!/(?:\bNC\b|\bND\b)/i.test(p.license)&&typeof p.licenseChecked==='string'&&httpsHost(p.url,['commons.wikimedia.org','upload.wikimedia.org','thumb.wikimedia.org','inaturalist-open-data.s3.amazonaws.com','image.laji.fi','data.nhm.ac.uk','journals.plos.org'])&&httpsHost(p.source,['commons.wikimedia.org','www.inaturalist.org','www.gbif.org','journals.plos.org'])&&httpsHost(p.licenseUrl,['creativecommons.org']);}
 function media(r){const p=photoMap.get(photoKey(r.name));if(!p||!Array.isArray(p.photos)||(r.latin&&p.latin&&photoKey(r.latin)!==photoKey(p.latin)))return {photos:[]};return {...p,photos:p.photos.filter(validPhoto)};}
 
