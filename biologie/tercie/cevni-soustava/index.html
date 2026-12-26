@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtuální kardiologická laboratoř</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f4f4;
+    color: #161616;
+    font: 16px/1.55 Arial, sans-serif;
+  }
+  main { max-width: 1000px; margin: auto; padding: 20px; }
+  header {
+    background: #262626;
+    color: white;
+    padding: 25px;
+    border-top: 6px solid #da1e28;
+    border-radius: 0 0 6px 6px;
+  }
+  h1 { font-size: clamp(25px, 4vw, 38px); line-height: 1.15; margin: 8px 0; }
+  h2 { font-size: 20px; margin-top: 28px; }
+  small { color: inherit; letter-spacing: 0.04em; opacity: 0.9; }
+
+  details.station {
+    background: white;
+    border: 1px solid #c6c6c6;
+    border-radius: 4px;
+    margin: 12px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 16px 18px;
+    color: #161616;
+  }
+  summary:hover { background: #eeeeee; }
+  .station > summary {
+    font-size: 19px;
+    border-left: 5px solid #da1e28;
+  }
+  .content { padding: 4px 20px 22px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .metric {
+    background: #f4f4f4;
+    padding: 12px 14px;
+    border-top: 3px solid #da1e28;
+    border-radius: 2px;
+  }
+  .metric strong {
+    display: block;
+    font-size: 24px;
+    color: #a2191f;
+    overflow-wrap: anywhere;
+    margin-top: 2px;
+  }
+
+  button, select, input { font: inherit; }
+  button {
+    background: #262626;
+    color: white;
+    border: 0;
+    border-radius: 3px;
+    padding: 9px 14px;
+    cursor: pointer;
+    margin: 3px 4px 3px 0;
+  }
+  button:hover { background: #525252; }
+  button.secondary { background: #525252; }
+  button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #0f62fe;
+    outline-offset: 2px;
+  }
+  input[type=range] { width: 100%; accent-color: #da1e28; cursor: pointer; }
+  label { display: block; margin: 10px 0; }
+  output { font-weight: bold; color: #a2191f; }
+  select { max-width: 100%; padding: 7px 10px; background: white; color: #161616; border: 1px solid #8d8d8d; border-radius: 3px; }
+  a { color: #0043ce; }
+
+  svg {
+    width: 100%;
+    max-height: 290px;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin: 8px 0;
+  }
+  svg text { font-family: Arial, sans-serif; } svg text:not([fill]) { fill:#161616; } .station {box-shadow:none!important} .station[open]>summary {background:#fff1f1} .metric strong {font-variant-numeric:tabular-nums} .formula {padding:12px;background:#f4f4f4;border-left:3px solid #525252;margin:12px 0} .station > summary {min-height:56px} .station > summary::marker {color:#a2191f} @media(max-width:500px){.grid,.blood-box{grid-template-columns:1fr} .quiz-item select{width:100%}}
+
+  .task {
+    border-left: 4px solid #0f62fe;
+    background: #edf5ff;
+    padding: 12px 14px;
+    margin: 16px 0 6px;
+    border-radius: 0 4px 4px 0;
+  }
+  .task details summary { padding: 6px 0; color: #0043ce; font-size: 15px; }
+  .task details summary:hover { background: transparent; text-decoration: underline; }
+
+  .note { font-size: 14px; color: #525252; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-ok { background: #defbe6; color: #198038; }
+  .badge-warn { background: #fcf4d6; color: #8e6a00; }
+  .badge-bad { background: #ffd7d9; color: #a2191f; }
+
+  .ok { color: #176b35; font-weight: bold; }
+  .bad { color: #a2191f; font-weight: bold; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; margin: 6px 0; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  .beat-lamp {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #c6c6c6;
+    vertical-align: middle;
+    margin-right: 8px;
+    transition: background 0.08s, transform 0.08s;
+  }
+  .beat-lamp.on { background: #da1e28; transform: scale(1.25); }
+
+  .blood-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .blood-card {
+    background: #f8f8f8;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    padding: 12px;
+  }
+
+  .quiz-item {
+    padding: 10px 12px;
+    margin: 8px 0;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #8d8d8d;
+    border-radius: 3px;
+  }
+  .quiz-item.is-ok { border-left-color: #198038; background: #f2fff6; }
+  .quiz-item.is-bad { border-left-color: #da1e28; background: #fff5f5; }
+
+  .pulse { transform-origin: 100px 85px; animation: beat var(--period, .85s) infinite; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.1); }
+    35% { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  @media (max-width: 500px) {
+    main { padding: 8px; }
+    .content { padding: 4px 10px 16px; }
+  }
+
+.match-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:14px;align-items:start}
+.match-col{display:grid;gap:8px;min-width:0}
+.match-col h3{margin:0 0 4px;font-size:17px}
+button.match-card{display:block;width:100%;margin:0;min-height:60px;text-align:left;background:#fff;color:#161616;border:2px solid #d0c8c0;border-radius:6px;padding:12px;line-height:1.4;overflow-wrap:anywhere;touch-action:manipulation}
+button.match-card:hover:not(:disabled){background:#fff5e9;border-color:#94633c}
+button.match-card[aria-pressed=true]{background:#fff0d6;border-color:#995b16;outline:2px solid #995b16;outline-offset:1px}
+button.match-card:disabled{opacity:1;cursor:default;background:var(--pair-bg);border-color:var(--pair-border);color:#32251e}
+button.match-card.wrong-pair{background:#ffe5e2;border-color:#a2191f}
+.match-mark{display:block;font-size:12px;font-weight:bold;margin-top:5px}
+.match-status{position:sticky;top:0;z-index:2;background:#fffaf4;border:1px solid #ddc9b5;padding:12px;margin:12px 0;color:#32251e}
+.match-status p{margin:4px 0}
+.match-progress{width:100%;height:9px;accent-color:#a65e35;display:block;margin:8px 0}
+@media(max-width:500px){.match-board{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:7px}button.match-card{font-size:13px;padding:8px}.match-col h3{font-size:15px}}
+
+[hidden]{display:none!important}svg text[fill="#fff"],svg text[fill="white"]{fill:#fff} .station:not([open]) .pulse{animation-play-state:paused} .metric strong{font-variant-numeric:tabular-nums} .formula{background:#f4f4f4;border-left:3px solid #525252;padding:12px;margin:12px 0} .match-card:focus-visible{outline:3px solid #0f62fe} @media(max-width:500px){.match-status{position:static}}
+
+.why{background:#faf2e2;border-left:4px solid #c79953;padding:12px 14px;margin:12px 0}.practice-block{border-top:1px solid #d5d5d5;margin-top:24px;padding-top:8px}.check-question{border:1px solid #ddd;background:#fcfcfc;margin:12px 0;padding:12px;min-width:0}.check-question legend{font-weight:bold;padding:0 6px;max-width:100%}.check-question label{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid #ddd;padding:8px;margin:5px 0;cursor:pointer}.check-question input{flex-shrink:0;margin-top:5px;accent-color:#a2191f}.check-question label.right{background:#e5f5e8;border-color:#30864a}.check-question label.wrong{background:#fff0ee;border-color:#a2191f}.check-feedback{margin-top:8px}.assessment-head{background:#fceced;border-left:4px solid #a2191f;padding:14px;margin-top:24px}.result-summary{background:white;border:1px solid #ccc;padding:16px;margin-top:16px}.score-big{font-size:36px;font-weight:bold;color:#a2191f}.topic-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden}.topic-bar span{display:block;height:100%;background:#a2191f}.pump-controls button[aria-pressed="true"]{background:#a2191f;color:white;outline:2px solid #a2191f;outline-offset:2px}#pumpDiagram{max-height:440px}#pumpBack,#pumpUp,#pumpFill{transition:opacity .15s}.lab-jump{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin:14px 0}#assessment button{white-space:normal}@media print{body{background:white}header,#stations,.lab-jump,main>p,footer,.assessment-head,#finalQuestions,#finalActions,#report button{display:none!important}main{padding:0}#report{border:0}.report-topic{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <small>BIOLOGIE / TERCIE (3.G) / OBĚHOVÁ SOUSTAVA</small>
+    <h1>Virtuální kardiologická laboratoř</h1>
+    <p>Experimentuj se srdcem, krví a cévami. U každého stanoviště nejprve <strong>odhadni</strong>, co se stane, pak změň nastavení a vysvětli výsledek.</p>
+  </header>
+
+  <p class="note"><strong>8 stanovišť • Odhad → pokus → vysvětlení.</strong> Otevři stanoviště kliknutím na jeho název (ostatní se automaticky zavřou). Jedná se o zjednodušené výukové modely, nikoli o lékařská měření.</p>
+
+  <p><b>Jak pracovat:</b> Vyber stanoviště, nejprve vyslov předpověď, potom změň jen jeden parametr a vysvětli výsledek. Používej fiktivní údaje.</p><div class="lab-jump"><a href="#assessment">Přejít na závěrečné ověření</a><span id="practiceCount" class="note">Procvičeno 0/8 stanovišť</span></div><div id="stations"></div>
+<section id="assessment"><div class="assessment-head"><h2>Ověřuji se · závěrečný test</h2><p>24 otázek (3 z každého stanoviště), každá za 1 bod. Vyber vždy jednu odpověď. Výsledky se zobrazí po odevzdání. Procvičování ve stanovištích se nezapočítává.</p><button id="beginFinal">Spustit test</button></div><div id="finalQuestions"></div><div id="finalActions" hidden><button id="gradeFinal">Vyhodnotit odpovědi</button><span id="finalProgress" aria-live="polite"></span></div><div id="report" class="result-summary" hidden></div></section>
+
+  <footer>
+    <h2>Zdroje a hranice modelů</h2>
+    <p>
+      <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance" target="_blank" rel="noopener">OpenStax – průtok, tlak a odpor</a> ·
+      <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system" target="_blank" rel="noopener">Regulace oběhu</a> ·
+      <a href="https://pubmed.ncbi.nlm.nih.gov/16756741/" target="_blank" rel="noopener">Lemmens et al. – odhad objemu krve</a> ·
+      <a href="https://www.nzip.cz/" target="_blank" rel="noopener">NZIP</a>
+    </p>
+    <p class="note">Všechny scénáře a grafy jsou ilustrační. Žádné osobní údaje se neukládají ani neodesílají. Při podezření na infarkt či mrtvici volej <strong>155</strong>. Při náhlé poruše řeči, poklesu koutku nebo slabosti paže nečekej, ani pokud příznaky ustoupí.</p>
+    <p><a href="https://openstax.org/books/biology-2e/pages/40-4-blood-flow-and-blood-pressure-regulation" target="_blank" rel="noopener">OpenStax – žilní chlopně a svalová pumpa</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes" target="_blank" rel="noopener">OpenStax – erytrocyty</a> · <a href="https://professionaleducation.blood.ca/en/transfusion/clinical-guide/blood-administration" target="_blank" rel="noopener">Canadian Blood Services – kompatibilita krevních složek</a></p>
+    <p class="note">Šárčina učebna • Městské víceleté gymnázium Klobouky u Brna</p>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 1) => n.toLocaleString('cs-CZ', { maximumFractionDigits: d });
+
+function station(title, html) {
+  const d = document.createElement('details');
+  d.className = 'station';
+  d.innerHTML = `<summary>${title}</summary><div class="content">${html}</div>`;
+  $('stations').append(d);
+  d.addEventListener('toggle', () => {
+    if (d.open) {
+      document.querySelectorAll('.station').forEach(x => { if (x !== d) x.open = false; });
+    } else if (d.contains($('rhythm'))) {
+      stopSound();
+    }
+  });
+  return d;
+}
+
+const task = (q, a) => `
+  <div class="task">
+    <b>Badatelský úkol:</b>
+    <p style="margin:6px 0">${q}</p>
+    <details><summary>Odhalit vysvětlení</summary><p style="margin:6px 0 0">${a}</p></details>
+  </div>`;
+
+const range = (id, label, min, max, val, step = 1) => `
+  <label for="${id}">${label}: <output id="${id}v"></output>
+    <input id="${id}" type="range" min="${min}" max="${max}" value="${val}" step="${step}">
+  </label>`;
+
+const metric = (label, id) => `<div class="metric">${label}<strong id="${id}"></strong></div>`;
+const bind = (ids, fn) => { ids.forEach(id => $(id).addEventListener('input', fn)); fn(); };
+
+/* =========================================================
+   01 — TOVÁRNA NA KRVINKY
+   ========================================================= */
+station('01 — Továrna na krvinky', `
+  <p>Červené krvinky přenášejí kyslík. V oběhu žijí přibližně 120 dní; staré krvinky odstraňují zejména makrofágy ve slezině, játrech a kostní dřeni. Nové vznikají v červené kostní dřeni.</p>
+  <div class="formula"><b>Co zkoumáme:</b> Kolik krvinek se nachází v těle a kolik jich musí vznikat, aby se jejich počet dlouhodobě neměnil?</div>
+  <label>Fiktivní model <select id="bloodmode"><option value="teen">Dospívající – ilustrační příklad 50 kg</option><option value="adult">Dospělý – odhad podle výšky a hmotnosti</option></select></label>
+  <div id="adultinputs">${range('mass','Hmotnost modelového dospělého (kg)',45,150,80)}${range('height','Výška modelového dospělého (cm)',150,200,180)}</div>
+  <p id="volmethod" class="note"></p>
+  <div class="grid">${metric('Odhad objemu krve','vol')}${metric('Odhad počtu erytrocytů','count')}${metric('Obnova za sekundu','sec')}${metric('Obnova za den','daily')}</div>
+  <svg id="bottles" viewBox="0 0 360 125" role="img" aria-label="Objem krve přirovnaný k půllitrům (sklenicím o objemu 0,5 l)"></svg>
+  <p id="bloodcompare"></p>
+  <p class="note">Předpokládáme 5 bilionů erytrocytů v litru, životnost 120 dní a ustálený počet krvinek. Jde o výukové předpoklady, skutečné hodnoty se liší.</p>
+  ${range('years','Doba při nezměněných podmínkách (roky)',1,20,1)}
+  <div class="grid">${metric('Modelová produkce za zvolenou dobu','total')}</div>
+  <p class="note">Toto není výpočet od narození. Tělo roste, objem krve a rychlost krvetvorby se mění. Nepoužívej vlastní údaje k posuzování zdraví.</p>
+  ${task('Proč se počet krvinek neustále nezvyšuje?', 'V ustáleném stavu zaniká přibližně tolik krvinek, kolik jich vzniká. Při růstu nebo nemoci se tato rovnováha může měnit.')}
+  ${task('Porovnej dospělého o výšce 180 cm a hmotnosti 80 a 130 kg. Zvětší se objem krve stejně jako hmotnost?', 'Ne. Použitý odhad zohledňuje, že objem krve na kilogram se s tělesnou stavbou mění. Ani tento vzorec není měřením.')}
+`);
+bind(['bloodmode','mass','height','years'],()=>{
+ const adult=$('bloodmode').value==='adult',m=+$('mass').value,h=+$('height').value,years=+$('years').value;
+ $('adultinputs').hidden=!adult;
+ $('massv').textContent=m+' kg';$('heightv').textContent=h+' cm';$('yearsv').textContent=years+' r.';
+ const bmi=m/(h/100)**2, valid=!adult || (bmi>=18.5 && bmi<=50);
+ const liters=adult?0.07*m/Math.sqrt(bmi/22):3.5;
+ const cells=liters*5e12, perSec=cells/(120*86400);
+ $('volmethod').textContent=adult?'Lemmensův–Bernsteinův–Brodského odhad pro dospělé. Omezení kombinací BMI 18,5–50 je zde pouze technické omezení modelu, nikoli zdravotní hodnocení.':'Ilustrační případ: 50 kg × 70 ml/kg = 3,5 l. Nejde o univerzální pravidlo pro děti.';
+ for(const [id,value] of Object.entries({vol:'≈ '+fmt(liters,1)+' l',count:'≈ '+fmt(cells/1e12,1)+' bilionů',sec:'≈ '+fmt(perSec/1e6,2)+' mil./s',daily:'≈ '+fmt(perSec*86400/1e9,0)+' mld./den',total:'≈ '+fmt(perSec*365.25*86400*years/1e12,0)+' bilionů'})) $(id).textContent=valid?value:'—';
+ $('bloodcompare').textContent=valid?'Pro představu: '+fmt(liters*2,1)+' půllitrů (sklenic o objemu 0,5 l).':'Tato kombinace je mimo rozsah školního modelu.';
+ $('bottles').innerHTML=valid?Array.from({length:Math.ceil(liters*2)},(_,i)=>{const x=8+(i%12)*29,y=8+Math.floor(i/12)*58,f=Math.min(1,Math.max(0,liters*2-i));return `<path d="M${x+20} ${y+10} h4 q4 0 4 5 v16 q0 5 -4 5 h-4" fill="none" stroke="#525252" stroke-width="2"/><rect x="${x}" y="${y}" width="21" height="46" rx="3" fill="#fff" stroke="#8d8d8d"/><rect x="${x+2}" y="${y+44-42*f}" width="17" height="${42*f}" fill="#a2191f"/><path d="M${x+4} ${y+3} V${y+42}" stroke="#ffffff" opacity=".55"/>`}).join(''):'';
+});
+
+/* =========================================================
+   02 — SRDCE POD ZÁTĚŽÍ A KREVNÍ TLAK
+   ========================================================= */
+station('02 — Srdce pod zátěží a krevní tlak', `
+  <p>Kolik krve srdce přečerpá za minutu (<strong>srdeční výdej</strong>), záleží na rychlosti tepu a na tom, kolik krve vytlačí jedním stahem. <strong>Střední tepenný tlak</strong> závisí na srdečním výdeji a celkovém cévním odporu, zejména odporu tepének. Tlak není totéž co tep. Krev obíhá opakovaně: výdej není množství nově vytvořené krve.</p><div class="formula">Výdej = tep × tepový objem ÷ 1000<br>Střední tlak ≈ výdej × odpor (zanedbáváme centrální žilní tlak).</div>
+  <p style="margin-bottom:4px"><strong>Vyzkoušej situace:</strong></p>
+  <div id="presets"></div>
+  <svg viewBox="0 0 360 160" role="img" aria-label="Tepající srdce a průsvit cévy">
+    <g class="pulse" id="heart">
+      <path d="M100 48 C130 5 186 45 150 94 L100 140 L50 94 C14 45 70 5 100 48" fill="#da1e28"/>
+    </g>
+    <text x="100" y="154" text-anchor="middle" id="heartlabel" font-size="13" font-weight="bold"></text>
+    <rect x="195" y="45" width="155" height="70" rx="8" fill="#a2191f"/>
+    <rect id="lumen" x="195" y="55" width="155" height="50" fill="#ffd7d9"/>
+    <text x="272" y="34" text-anchor="middle" font-size="13" font-weight="bold">Schéma odporu tepének</text>
+    <text x="272" y="135" text-anchor="middle" id="lumlabel" font-size="12"></text>
+  </svg>
+  ${range('hr', 'Tepová frekvence (tepů za minutu)', 40, 190, 70, 5)}
+  ${range('sv', 'Tepový objem – kolik krve na 1 stah (ml)', 30, 130, 70, 5)}
+  ${range('res', 'Celkový cévní odpor (mmHg·min/l)', 6, 28, 18, 1)}
+  <div class="grid">
+    ${metric('Srdeční výdej', 'co')}
+    ${metric('Modelový střední tepenný tlak', 'map')}
+  </div>
+  <p id="explain" aria-live="polite"></p><button id="heartreset" class="secondary">Obnovit klidový model</button>
+  <div class="formula">Pokus: ponech tep 70/min a změň pouze odpor. Potom nastav tep 140/min a objem 35 ml. Co se stane s výdejem? <details><summary>Vysvětlení</summary>Vyšší odpor zvyšuje modelový tlak při stejném výdeji. Při 140 × 35 ml je výdej stejný jako při 70 × 70 ml.</details></div>
+  ${task(
+    'Klikni na „Sportovec v klidu“ a porovnej ho s „Klidem“. Proč může mít trénovaný sportovec pomalejší tep?',
+    'Trénované srdce často jedním stahem vypudí větší objem krve (má větší tepový objem). Proto nemusí bít tak rychle, aby dodalo tělu stejné množství krve.'
+  )}
+  ${task(
+    'Když začneš běžet, tep stoupne. Co v tomto modelu omezuje nárůst středního tlaku? (Porovnej „Běh“ a „Stres“.)',
+    'Při běhu se cévy v pracujících svalech roztáhnou, takže cévní odpor klesne. Při stresu se může odpor v některých oblastech zvýšit. V tomto modelu vychází tlak při stresu vyšší než při běhu; v realitě záleží na intenzitě a regulaci oběhu.'
+  )}
+`);
+
+const presets = [
+  ['Spánek', 50, 75, 17],
+  ['Klid', 70, 70, 18],
+  ['Chůze', 95, 85, 12],
+  ['Běh', 150, 110, 7],
+  ['Stres', 110, 80, 16],
+  ['Sportovec v klidu', 45, 110, 18]
+];
+
+function heartUpdate() {
+  const h = +$('hr').value;
+  const s = +$('sv').value;
+  const r = +$('res').value;
+  const c = h * s / 1000;
+  const map = c * r;
+
+  $('hrv').textContent = h + ' / min';
+  $('svv').textContent = s + ' ml';
+  const resText = r < 18 ? 'nižší než klidový model' : r === 18 ? 'klidový model' : 'vyšší než klidový model';
+  $('resv').textContent = `${r} – ${resText}`;
+
+  $('co').textContent = fmt(c, 1) + ' l/min';
+  $('map').textContent = `${fmt(map, 0)} mmHg`;
+
+  $('heartlabel').textContent = h + ' tepů/min';
+  $('heart').style.setProperty('--period', (60 / h) + 's');
+
+  const w = 66 - r * 1.8;
+  $('lumen').setAttribute('y', 80 - w / 2);
+  $('lumen').setAttribute('height', w);
+  $('lumlabel').textContent = r < 18 ? 'Nižší odpor' : r === 18 ? 'Referenční odpor' : 'Vyšší odpor';
+
+  $('explain').textContent = `Výdej je ${fmt(c / 4.9 * 100, 0)} % klidového modelu (4,9 l/min). Střední tlak leží mezi systolickým a diastolickým, není jejich prostým průměrem. Posuvníky jsou nezávislé: krajní kombinace mohou být fyziologicky nereálné. Z tohoto výpočtu nelze určit horní a dolní tlak ani diagnózu.`;
+}
+
+presets.forEach(p => {
+  const b = document.createElement('button');
+  b.textContent = p[0];
+  b.onclick = () => {
+    ['hr', 'sv', 'res'].forEach((id, i) => $(id).value = p[i + 1]);
+    heartUpdate();
+  };
+  $('presets').append(b);
+});
+bind(['hr', 'sv', 'res'], heartUpdate);
+$('heartreset').onclick=()=>{ $('hr').value=70; $('sv').value=70; $('res').value=18; heartUpdate(); };
+
+/* =========================================================
+   03 — NÁMAHA A REGENERACE
+   ========================================================= */
+station('03 — Námaha a regenerace', `
+  <p>Vyber druh pohybu a jeden ze dvou fiktivních modelů kondice. Grafy obsahují záměrně vytvořená ilustrační data, nikoli měření. Posouvej čas a sleduj, jak rychle se tep a tlak zvednou při zátěži a jak rychle se vrátí zpět při odpočinku.</p>
+  <div class="grid">
+    <label>Zátěž
+      <select id="load">
+        <option value="0">Chůze</option>
+        <option value="1" selected>Běh</option>
+        <option value="2">Výběh do schodů</option>
+      </select>
+    </label>
+    <label>Kondice
+      <select id="fitness">
+        <option value="0">Méně trénovaný model</option>
+        <option value="1">Trénovaný model</option>
+      </select>
+    </label>
+  </div>
+  ${range('time', 'Čas pokusu (minuty)', 0, 8, 3)}
+  <div class="legend">
+    <span><i class="dot" style="background:#da1e28"></i> Tep (tepy/min)</span>
+    <span><i class="dot" style="background:#0f62fe"></i> Horní / systolický tlak (mmHg)</span>
+    <span><i class="dot" style="background:#198038"></i> Dolní / diastolický tlak (mmHg)</span>
+  </div>
+  <p class="note">Ilustrační průběhy, nikoli naměřená data. Tep a tlak jsou zobrazeny odděleně, protože mají různé jednotky.</p><svg id="chart" viewBox="0 0 380 225" role="img" aria-label="Graf tepu v čase"></svg><svg id="pressurechart" viewBox="0 0 380 225" role="img" aria-label="Graf krevního tlaku v čase"></svg>
+  <div class="grid">
+    ${metric('Fáze pokusu', 'curphase')}
+    ${metric('Srdeční frekvence', 'curhr')}
+    ${metric('Krevní tlak (mmHg)', 'curbp')}
+  </div>
+  ${task(
+    'Porovnej v čase 5–7 minut „Méně trénovaný model“ a „Trénovaný model“. Jak se liší modelové průběhy?',
+    'V tomto modelu má sportovec nižší klidový tep a rychlejší zotavení. V realitě záleží i na intenzitě zátěže a dalších okolnostech; samotný graf kondici neurčuje.'
+  )}
+  ${task(
+    'Všimni si modré a zelené čáry při běhu. Proč horní tlak výrazně roste, zatímco dolní zůstává skoro stejný?',
+    'Horní (systolický) tlak při dynamické námaze obvykle roste zejména vlivem zvýšeného srdečního výdeje a souhry s pružností tepen. Dolní (diastolický) tlak při dynamické námaze často zůstává podobný nebo mírně klesá, protože se cévy ve svalech rozšířily a krev jimi snáze odtéká.'
+  )}
+`);
+
+function graph() {
+  const l = +$('load').value;
+  const f = +$('fitness').value;
+  const t = +$('time').value;
+  const peak = [30, 85, 65][l];
+  const base = f ? 55 : 70;
+
+  const values = Array.from({ length: 9 }, (_, i) => {
+    const k = i <= 4 ? Math.min(i / 3, 1) : Math.exp(-(i - 4) * (f ? 1.15 : 0.6));
+    return [base + peak * k * (f ? 0.83 : 1), 120 + [18, 50, 40][l] * k, 80 - 4 * k];
+  });
+
+  const x = i => 40 + i * 39;
+  const y = v => 190 - v * 0.85;
+
+  let svg = `
+    <rect x="${x(0)}" y="18" width="${x(4) - x(0)}" height="172" fill="#fff1f1"/>
+    <rect x="${x(4)}" y="18" width="${x(8) - x(4)}" height="172" fill="#edf5ff"/>
+    <text x="${(x(0) + x(4)) / 2}" y="31" text-anchor="middle" font-size="11" fill="#a2191f" font-weight="bold">ZÁTĚŽ (0–4 min)</text>
+    <text x="${(x(4) + x(8)) / 2}" y="31" text-anchor="middle" font-size="11" fill="#0043ce" font-weight="bold">ODPOČINEK (4–8 min)</text>
+    <path d="M40 18 V190 H352" stroke="#777" fill="none"/>
+  `;
+
+  [0, 50, 100, 150, 200].forEach(v => {
+    svg += `<text x="34" y="${y(v) + 4}" text-anchor="end" font-size="10">${v}</text>
+            <path d="M40 ${y(v)} H352" stroke="#ddd"/>`;
+  });
+  for (let i = 0; i < 9; i++) {
+    svg += `<text x="${x(i)}" y="208" font-size="10" text-anchor="middle">${i} min</text>`;
+  }
+
+  const gridSvg=svg;
+  for(const [chartId, series, unit] of [['chart',[0],'Tep (tepů/min)'],['pressurechart',[1,2],'Tlak (mmHg)']]) {
+  svg=gridSvg+`<text x="40" y="12" font-size="11" font-weight="bold">${unit}</text>`;
+  series.forEach(j => {const c=['#da1e28','#0f62fe','#198038'][j];
+    svg += `<polyline points="${values.map((v, i) => x(i) + ',' + y(v[j])).join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>`;
+    svg += `<circle cx="${x(t)}" cy="${y(values[t][j])}" r="4.5" fill="${c}"/>`;
+  });
+
+  svg += `<path d="M${x(t)} 18 V190" stroke="#161616" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  $(chartId).innerHTML = svg;
+  }
+
+  $('timev').textContent = t + '. minuta';
+  $('curphase').textContent = t === 0 ? 'Klid před startem' : t <= 4 ? 'Zátěž' : 'Odpočinek';
+  $('curhr').textContent = Math.round(values[t][0])+' tepů/min';
+  $('curbp').textContent = Math.round(values[t][1]) + ' / ' + Math.round(values[t][2])+' mmHg';
+}
+bind(['load', 'fitness', 'time'], graph);
+
+/* =========================================================
+   04 — ATEROSKLERÓZA
+   ========================================================= */
+station('04 — Ucpaná dálnice: ateroskleróza', `
+  <p>Při ateroskleróze vznikají ve stěně tepny pláty obsahující lipidy, vazivo a další složky. Mohou zužovat průsvit nebo prasknout a vyvolat trombózu. Je to podobné, jako když zkoušíš pít hustý koktejl širokým a pak úzkým brčkem.</p>
+  <svg viewBox="0 0 360 155" role="img" aria-label="Zúžení cévy aterosklerotickým plátem">
+    <rect x="10" y="25" width="340" height="100" rx="8" fill="#a2191f"/>
+    <rect x="10" y="35" width="340" height="80" fill="#ffd7d9"/>
+    <path id="plaque" fill="#d4a017"/>
+    <path id="plaque2" fill="#d4a017"/>
+    <path id="flowline" d="M25 75 H335" stroke="#a2191f" stroke-width="8" stroke-dasharray="14 10"/>
+    <text x="180" y="18" text-anchor="middle" font-size="12" font-weight="bold">Žlutě: zjednodušený model zúžení</text>
+    <text x="180" y="146" text-anchor="middle" font-size="12">Směr proudění krve →</text>
+  </svg>
+  ${range('narrow', 'Zúžení průměru cévy (%)', 0, 75, 0, 5)}
+  <div class="grid">
+    ${metric('Odpor ideální trubice vůči výchozímu', 'rr')}
+    ${metric('Relativní průtok při stejném tlakovém rozdílu', 'flow')}
+  </div>
+  <p class="note">Model ideální trubice: odpor je nepřímo úměrný čtvrté mocnině poloměru (R ∝ 1/r⁴). Předpokládáme stejnou délku, viskozitu a tlakový rozdíl. Skutečná místní stenóza, pružné tepny a pulzující krev se chovají složitěji.</p>
+  ${task(
+    'Nastav zúžení přesně na 50 % (poloviční průměr). Klesne průtok krve jen na polovinu (50 %), nebo mnohem víc?',
+    'V ideální trubici klesne mnohem více než na polovinu. Odpor vzroste 16× (protože 2⁴ = 16) a při stejném tlaku proteče jen 6,25 % původního množství krve. Tento výsledek neznamená, že se odpor celého krevního oběhu zvýší 16×.'
+  )}
+`);
+
+bind(['narrow'], () => {
+  const n = +$('narrow').value;
+  const r = (1 - n / 100) ** -4;
+  const h = n * 0.4;
+  $('narrowv').textContent = n + ' %';
+  $('rr').textContent = fmt(r, 1) + '×';
+  $('flow').textContent = fmt(100 / r, 1) + ' %';
+  $('plaque').setAttribute('d', `M10 35 H350 V${35 + h} H10 Z`);
+  $('plaque2').setAttribute('d', `M10 115 H350 V${115 - h} H10 Z`);
+  const strokeW = 3;
+  $('flowline').setAttribute('stroke-width', strokeW); $('flowline').style.opacity=n===0?1:0.65;
+});
+
+/* =========================================================
+   05 — POSLECHOVÁ LABORATOŘ
+   ========================================================= */
+let audio = null, timer = null, lampTimer = null, soundGeneration = 0;
+
+function stopSound() {
+  soundGeneration++;
+  clearTimeout(timer);
+  clearTimeout(lampTimer);
+  timer = null;
+  if ($('lamp')) $('lamp').classList.remove('on');
+  if ($('soundstatus')) $('soundstatus').textContent = 'Zastaveno';
+  if (audio && audio.state === 'running') audio.suspend().catch(() => {});
+}
+
+station('05 — Poslechová laboratoř', `
+  <p>Poslechni si syntetický model srdečního rytmu (pokud nemáš sluchátka, sleduj blikající červenou kontrolku). Nejde o skutečné lékařské nahrávky.</p>
+  <label>Vyber rytmus
+    <select id="rhythm">
+      <option value="70">Pravidelný klidový (70 tepů/min)</option>
+      <option value="45">Pomalý rytmus (45 tepů/min)</option>
+      <option value="130">Rychlý rytmus (130 tepů/min)</option>
+      <option value="irregular">Nepravidelný model</option>
+    </select>
+  </label>
+  <div>
+    <button id="play">▶ Spustit rytmus</button>
+    <button id="stop" class="secondary">■ Zastavit</button>
+  </div>
+  <p role="status"><span id="lamp" class="beat-lamp"></span><span id="soundstatus">Zastaveno</span></p>
+  <svg id="rhythmgraph" viewBox="0 0 360 100" role="img" aria-label="Schematický záznam rytmu"></svg>
+  ${task(
+    'Zkus přepínat mezi „Rychlý“ a „Nepravidelný“. Znamená rychlý tep automaticky poruchu rytmu?',
+    'Ne. Rychlost a pravidelnost jsou dvě různé věci. Rychlý tep (např. při běhu) může být pravidelný a fyziologický. Arytmie je porucha srdečního rytmu, která může být rychlá, pomalá, pravidelná i nepravidelná. Samotná rychlost při běhu neznamená nemoc.'
+  )}
+`);
+
+const irregularIntervals=[650,1050,450,900,700,1100];
+function rhythmDraw() {
+  const v = $('rhythm').value;
+  const positions=[]; let ms=0,i=0;
+  while(ms<5000){positions.push(12+ms/5000*330);ms+=v==='irregular'?irregularIntervals[i++%irregularIntervals.length]:60000/+v;}
+  $('rhythmgraph').innerHTML =
+    '<path d="M0 65 H360" stroke="#bbb"/>' +
+    positions.map(x => `<path d="M${x - 6} 65 L${x} 18 L${x + 5} 80 L${x + 11} 65" fill="none" stroke="#a2191f" stroke-width="2.2"/>`).join('') +
+    '<text x="8" y="94" font-size="11">Rozestupy úderů – 5 sekund (nejde o skutečné EKG)</text>';
+}
+rhythmDraw();
+$('rhythm').onchange = () => { stopSound(); rhythmDraw(); };
+$('stop').onclick = stopSound;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound();});
+
+$('play').onclick = async () => {
+  stopSound();
+  const generation = soundGeneration;
+  const v = $('rhythm').value;
+  let audioReady = false;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    await audio.resume();
+    if(generation !== soundGeneration) return;
+    audioReady = true;
+    $('soundstatus').textContent = 'Přehrává se syntetický rytmus (zvuk + blikání)';
+  } catch (e) {
+    $('soundstatus').textContent = 'Zvuk není dostupný – sleduj blikající kontrolku';
+  }
+
+  function tone(t, f) {
+    if (!audioReady) return;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g); g.connect(audio.destination);
+    o.start(t); o.stop(t + 0.13);
+  }
+
+  let beatIndex=0;
+  function beat() {
+    if(generation !== soundGeneration) return;
+    $('lamp').classList.add('on');
+    lampTimer = setTimeout(() => $('lamp').classList.remove('on'), 140);
+    if (audioReady) {
+      const t = audio.currentTime;
+      tone(t, 65);
+      tone(t + 0.16, 85);
+    }
+    const delay = v === 'irregular' ? irregularIntervals[beatIndex++%irregularIntervals.length] : 60000 / +v;
+    timer = setTimeout(beat, delay);
+  }
+  if(generation === soundGeneration) beat();
+};
+
+/* =========================================================
+   06 — ŽILNÍ CHLOPNĚ A SVALOVÁ PUMPA
+   ========================================================= */
+const pumpStation=station('06 — Žilní chlopně a svalová pumpa', `
+  <p>Ve vzpřímené poloze pomáhají návratu krve z nohou tlakové rozdíly, dýchání a lýtková svalová pumpa. Svaly při stahu zesílí a stlačí poddajnou žílu mezi chlopněmi. Chlopně se pasivně otevírají a zavírají podle tlakového rozdílu, nikoli na povel svalu.</p>
+  <p><b>Vyzkoušej:</b> Střídej stah a uvolnění. Sleduj změnu šířky žíly a obě chlopně. Potom vypni správné dovírání a pokus zopakuj.</p>
+  <label><input type="checkbox" id="valves" checked> Žilní chlopně správně dovírají</label>
+  <div class="pump-controls"><button id="pumpRelax" type="button" aria-pressed="true">1 · Uvolnění svalů</button><button id="pumpContract" type="button" aria-pressed="false">2 · Stah svalů</button><button id="pumpAuto" type="button" class="secondary" aria-pressed="false">▶ Spustit cyklus chůze</button></div>
+  <svg id="pumpDiagram" viewBox="0 0 360 330" role="img" aria-label="Dvě žilní chlopně a svalová pumpa. Krev proudí červenými šipkami.">
+    <defs><marker id="pumpRed" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#941f32"/></marker><pattern id="pumpFibers" width="10" height="12" patternUnits="userSpaceOnUse"><path d="M0 0 V12" stroke="#9b5348" stroke-width="1" opacity=".55"/></pattern></defs>
+    <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="bold">↑ K srdci</text>
+    <path id="pumpVein" fill="#f8d8dc" stroke="#844858" stroke-width="3"/>
+    <g id="pumpMuscles"><path id="pumpLeft" fill="#d99a86" stroke="#934d43" stroke-width="1.5"/><path id="pumpRight" fill="#d99a86" stroke="#934d43" stroke-width="1.5"/><path id="pumpLeftFiber" fill="url(#pumpFibers)"/><path id="pumpRightFiber" fill="url(#pumpFibers)"/></g>
+    <text x="76" y="168" text-anchor="middle" font-size="12" font-weight="bold">Sval</text><text x="284" y="168" text-anchor="middle" font-size="12" font-weight="bold">Sval</text>
+    <g fill="#f9f0e2" stroke="#684b40" stroke-width="2" stroke-linejoin="round"><path id="pumpUpper"/><path id="pumpLower"/></g>
+    <g fill="none" stroke="#941f32" stroke-width="4" stroke-linecap="round" marker-end="url(#pumpRed)"><path id="pumpUp"/><path id="pumpFill"/><path id="pumpBack" stroke-dasharray="5 5"/></g>
+    <text x="10" y="65" font-size="10">Horní chlopeň</text><path d="M95 62 H133" stroke="#777" stroke-dasharray="3 3"/><text id="upperLabel" x="10" y="79" font-size="11" font-weight="bold"/>
+    <text x="10" y="256" font-size="10">Dolní chlopeň</text><path d="M95 253 H133" stroke="#777" stroke-dasharray="3 3"/><text id="lowerLabel" x="10" y="270" font-size="11" font-weight="bold"/>
+    <text x="180" y="322" text-anchor="middle" font-size="12">Od dolní části končetiny ↑</text>
+  </svg>
+  <p><b>Červená plná šipka:</b> tok směrem k srdci. <b>Červená přerušovaná:</b> zpětný tok při nedovírání.</p>
+  <div class="formula"><b id="pumpPhase"></b><p id="venresult" style="margin-bottom:0" aria-live="polite"></p></div>
+  <p class="note">Schéma ukazuje ideální dvě fáze a nikoli přesnou anatomii nebo měřený průtok. Žilní krev je tmavě červená, ne modrá. Při klidu krev nadále proudí; samotný stah svalu bez uvolnění nenahrazuje opakované pumpování.</p>
+  ${task('Proč pomáhá při dlouhém sezení občas vstát a projít se?', 'Opakované stahy a uvolnění lýtkových svalů podporují žilní návrat. Dlouhé sezení snižuje jejich činnost; vyšší tlak v žilách může přispívat k otokům. Zdravé chlopně omezují zpětný tok.')}
+`);
+let pumpPhase=0,pumpAmount=0,pumpFrame=0,pumpTimer=null,pumpRunning=false;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function drawPump(k){
+  const left=132+28*k,right=228-28*k;
+  $('pumpVein').setAttribute('d',`M132 28 H228 V95 Q228 112 ${right} 139 V191 Q${right} 214 228 230 V305 H132 V230 Q132 214 ${left} 191 V139 Q${left} 112 132 95 Z`);
+  const inner=left-2,outer=right+2,top=105+13*k,bot=225-13*k;
+  const lp=`M75 ${top} Q102 ${top-12} 125 119 Q${inner} 136 ${inner} 165 Q${inner} 195 125 211 Q102 ${bot+10} 75 ${bot} Q45 165 75 ${top} Z`;
+  const rp=`M285 ${top} Q258 ${top-12} 235 119 Q${outer} 136 ${outer} 165 Q${outer} 195 235 211 Q258 ${bot+10} 285 ${bot} Q315 165 285 ${top} Z`;
+  for(const [id,d] of [['pumpLeft',lp],['pumpRight',rp],['pumpLeftFiber',lp],['pumpRightFiber',rp]]) $(id).setAttribute('d',d);
+}
+function pumpValve(y,open,competent){
+ const l=open?145:competent?180:169,r=open?215:competent?180:191;
+ return `M132 ${y+12} Q145 ${y+8} ${l} ${y-15} Q138 ${y-7} 132 ${y+12} Z M228 ${y+12} Q215 ${y+8} ${r} ${y-15} Q222 ${y-7} 228 ${y+12} Z`;
+}
+function setPumpPhase(phase,animate=true){
+ pumpPhase=phase; const competent=$('valves').checked,contract=phase===1;
+ $('pumpRelax').setAttribute('aria-pressed',String(!contract));$('pumpContract').setAttribute('aria-pressed',String(contract));
+ $('pumpUpper').setAttribute('d',pumpValve(68,contract,competent));$('pumpLower').setAttribute('d',pumpValve(259,!contract,competent));
+ $('upperLabel').textContent=contract?'OTEVŘENÁ':competent?'ZAVŘENÁ':'NETĚSNÍ';$('lowerLabel').textContent=!contract?'OTEVŘENÁ':competent?'ZAVŘENÁ':'NETĚSNÍ';
+ $('pumpUp').setAttribute('d',contract?'M180 169 V36':'');$('pumpFill').setAttribute('d',contract?'':'M180 296 V205');
+ $('pumpBack').setAttribute('d',competent?'':contract?'M188 206 V294':'M188 37 V124');
+ $('pumpPhase').textContent=contract?'2 · Stah: žíla se stlačí':'1 · Uvolnění: žíla se znovu plní';
+ $('venresult').textContent=contract?(competent?'Tlak mezi chlopněmi stoupne. Horní chlopeň se otevře a krev je vytlačena k srdci. Dolní chlopeň brání toku zpět.':'Sval žílu stlačí a část krve vytlačí vzhůru. Netěsná dolní chlopeň ale umožní části krve uniknout zpět.'):(competent?'Tlak mezi chlopněmi klesne. Dolní chlopeň umožní naplnění žíly zespodu, horní omezí zpětný tok shora.':'Žíla se plní zespodu, ale netěsnou horní chlopní se může vracet část krve shora.');
+ cancelAnimationFrame(pumpFrame);const initial=pumpAmount;
+ if(!animate||reducedMotion.matches){pumpAmount=phase;drawPump(phase);return;}
+ const start=performance.now();function step(now){const t=Math.min(1,(now-start)/430),ease=t*t*(3-2*t);pumpAmount=initial+(phase-initial)*ease;drawPump(pumpAmount);if(t<1)pumpFrame=requestAnimationFrame(step);}pumpFrame=requestAnimationFrame(step);
+}
+function stopPump(){clearInterval(pumpTimer);pumpRunning=false;$('pumpAuto').setAttribute('aria-pressed','false');$('pumpAuto').textContent='▶ Spustit cyklus chůze';}
+$('pumpRelax').onclick=()=>{stopPump();setPumpPhase(0)};$('pumpContract').onclick=()=>{stopPump();setPumpPhase(1)};
+$('valves').onchange=()=>setPumpPhase(pumpPhase,false);
+$('pumpAuto').onclick=()=>{if(pumpRunning){stopPump();return;}pumpRunning=true;$('pumpAuto').setAttribute('aria-pressed','true');$('pumpAuto').textContent='■ Zastavit cyklus';setPumpPhase(1-pumpPhase);pumpTimer=setInterval(()=>setPumpPhase(1-pumpPhase),1800);};
+pumpStation.addEventListener('toggle',()=>{if(!pumpStation.open)stopPump()});setPumpPhase(0,false);
+
+/* =========================================================
+   07 — KREVNÍ TRANSFUZE (S VIZUALIZACÍ ANTIGENŮ A PROTILÁTEK)
+   ========================================================= */
+station('07 — Zachraň pacienta: krevní transfuze', `
+  <p>Na povrchu červených krvinek jsou „značky“ (<strong>antigeny A, B, D (RhD)</strong>). V krevní plazmě příjemce kolují „strážci“ (<strong>protilátky</strong>), které se vážou na konkrétní antigeny. Pokud se setká protilátka se „svým“ antigenem, může nastat imunitní reakce včetně rozpadu krvinek (hemolýzy).</p>
+  <div class="blood-box">
+    <div class="blood-card">
+      <label style="margin-top:0"><strong>Dárce</strong> (dává červené krvinky)
+        <select id="donor" style="width:100%;margin-top:4px"></select>
+      </label>
+      <div id="donorinfo" class="note"></div><svg id="antigenpic" viewBox="0 0 220 110" role="img" aria-label="Model antigenů dárce"></svg>
+    </div>
+    <div class="blood-card">
+      <label style="margin-top:0"><strong>Příjemce</strong> (má v plazmě protilátky)
+        <select id="recipient" style="width:100%;margin-top:4px"></select>
+      </label>
+      <div id="recinfo" class="note"></div><svg id="antibodypic" viewBox="0 0 220 110" role="img" aria-label="Model ABO protilátek příjemce"></svg>
+    </div>
+  </div>
+  <p class="note">Pouze transfúze erytrocytů, nikoli plazmy či plné krve. Skutečná kompatibilita vyžaduje laboratorní vyšetření protilátek a zkoušku slučitelnosti.</p>
+  <button id="transcheck">Ověřit kompatibilitu transfuze</button>
+  <p id="transresult" role="status">Vyber krevní skupiny a klikni na tlačítko.</p>
+  ${task(
+    'Najdi pomocí simulátoru univerzálního dárce (může dát krvinky komukoliv) a univerzálního příjemce (může přijmout od kohokoliv). Proč to tak funguje?',
+    'Univerzálním dárcem červených krvinek je skupina <strong>0−</strong>, protože na krvinkách nemá antigeny A, B ani D; v rámci modelu ABO/RhD je tedy nejšířeji kompatibilní. Univerzálním příjemcem je <strong>AB+</strong>, protože nemá běžné anti-A ani anti-B a je RhD pozitivní. Jiné krevní antigeny a protilátky zde neuvažujeme.'
+  )}
+`);
+
+const groups = ['0−', '0+', 'A−', 'A+', 'B−', 'B+', 'AB−', 'AB+'];
+['donor', 'recipient'].forEach(id => groups.forEach(g => $(id).add(new Option(g, g))));
+$('donor').value = 'A+';
+$('recipient').value = 'B+';
+
+function getAntigens(g) {
+  const list = [];
+  if (g.includes('A')) list.push('A');
+  if (g.includes('B')) list.push('B');
+  if (g.endsWith('+')) list.push('D');
+  return list;
+}
+
+function getAntibodies(g) {
+  const list = [];
+  if (!g.includes('A')) list.push('anti-A');
+  if (!g.includes('B')) list.push('anti-B');
+  
+  return list;
+}
+
+function updateBloodCards() {
+  const d = $('donor').value, r = $('recipient').value;
+  const da = getAntigens(d);
+  const rab = getAntibodies(r);
+  $('antigenpic').innerHTML = '<ellipse cx="110" cy="55" rx="65" ry="34" fill="#da1e28"/><ellipse cx="110" cy="55" rx="32" ry="13" fill="#a2191f"/>' + da.map((a,i)=>{const x=[70,110,150][i];return `<rect x="${x-12}" y="13" width="24" height="24" rx="${a==='A'?12:2}" fill="${a==='A'?'#0043ce':a==='B'?'#198038':'#8a3ffc'}"/><text x="${x}" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">${a}</text>`}).join('');
+  $('antibodypic').innerHTML = rab.length ? rab.map((a,i)=>{const x=65+i*90;return `<path d="M${x} 65 V40 L${x-18} 22 M${x} 40 L${x+18} 22" stroke="${a==='anti-A'?'#0043ce':'#198038'}" stroke-width="6" fill="none" stroke-linecap="round"/><text x="${x}" y="90" text-anchor="middle" font-size="13">${a}</text>`}).join('') : '<text x="110" y="58" text-anchor="middle" font-size="14">Bez běžných ABO protilátek</text>';
+
+  $('donorinfo').innerHTML = `Antigeny na krvince: <strong>${da.length ? da.join(', ') : 'žádný z A, B, D'}</strong>`;
+  $('recinfo').innerHTML = `Protilátky v plazmě: <strong>${rab.length ? rab.join(', ') : 'žádné běžné ABO'}</strong>`;
+  $('recinfo').innerHTML += r.endsWith('−') ? '<p>Anti-D není přirozeně přítomná; může vzniknout po kontaktu s RhD+ krvinkami.</p>' : '';
+  $('transresult').textContent = 'Klikni na „Ověřit kompatibilitu transfuze“.';
+  $('transresult').className = '';
+}
+
+updateBloodCards();
+['donor', 'recipient'].forEach(id => $(id).onchange = updateBloodCards);
+
+$('transcheck').onclick = () => {
+  const d = $('donor').value, r = $('recipient').value;
+  const da = getAntigens(d);
+  const conflicts = [];
+  if (da.includes('A') && !r.includes('A')) conflicts.push('protilátka anti-A příjemce napadne antigen A dárce');
+  if (da.includes('B') && !r.includes('B')) conflicts.push('protilátka anti-B příjemce napadne antigen B dárce');
+  if (da.includes('D') && r.endsWith('−')) conflicts.push('příjemce je Rh− a může se imunizovat proti antigenu D dárce nebo již mít anti-D');
+
+  if (conflicts.length === 0) {
+    $('transresult').className = 'ok';
+    $('transresult').textContent = `✓ Kompatibilní v modelu ABO/RhD: ${d} → ${r}. Skutečná transfuze vyžaduje další vyšetření.`;
+  } else {
+    $('transresult').className = 'bad';
+    $('transresult').textContent = `✗ Nekompatibilní v modelu ABO/RhD – riziko imunitní reakce: ${conflicts.join('; ')}.`;
+  }
+};
+
+/* =========================================================
+   08 — KARDIOLOGICKÁ ZKOUŠKA: PŘIŘAZOVAČKA
+   ========================================================= */
+const pairs = [
+  ['Ateroskleróza', 'Onemocnění stěny tepen s tvorbou plátů, které mohou zužovat cévu nebo vyvolat trombózu.'],
+  ['Arytmie', 'Porucha srdečního rytmu, jeho rychlosti nebo pravidelnosti.'],
+  ['Bradykardie', 'Zpomalená srdeční frekvence (nižší, než odpovídá věku a situaci).'],
+  ['Cévní mozková příhoda', 'Náhlé poškození mozku při uzávěru cévy nebo krvácení do mozku či jeho okolí.'],
+  ['Embolie', 'Ucpání cévy sraženinou nebo jiným tělískem připlaveným krevním proudem.'],
+  ['Hypertenze', 'Dlouhodobě zvýšený krevní tlak.'],
+  ['Hypotenze', 'Nízký krevní tlak, který může způsobovat motání hlavy při vstávání.'],
+  ['Infarkt myokardu', 'Odumírání části srdečního svalu v důsledku nedostatečného přívodu kyslíku, nejčastěji při uzávěru věnčité tepny.'],
+  ['Křečové žíly', 'Rozšířené a zprohýbané žíly na nohou, často kvůli nedovírajícím chlopním.'],
+  ['Srdeční šelest', 'Vedlejší zvuk při proudění krve srdcem; ne vždy znamená nemoc.'],
+  ['Tachykardie', 'Zrychlená srdeční frekvence (vyšší, než odpovídá věku a situaci).'],
+  ['Trombóza', 'Vznik krevní sraženiny přímo uvnitř cévy nebo srdce.']
+];
+
+station('08 — Kardiologická zkouška: přiřazovačka', `
+  <p>Klikni na název nemoci nebo poruchy a na odpovídající popis (nebo obráceně). Správná dvojice získá stejnou pastelovou barvu a číslo. Nesprávné spojení můžeš hned opravit.</p>
+  <div class="match-status">
+    <strong id="matchscore">0 / 12 dvojic</strong> · <span id="matcherrors">0 chybných pokusů</span>
+    <progress class="match-progress" id="matchprogress" max="12" value="0" aria-label="Dokončené dvojice"></progress>
+    <p id="quizresult" role="status" aria-live="polite">Vyber libovolný rámeček.</p>
+  </div>
+  <div id="quiz" class="match-board">
+    <div class="match-col"><h3>Pojmy</h3><div id="matchterms" class="match-col"></div></div>
+    <div class="match-col"><h3>Popisy</h3><div id="matchdefs" class="match-col"></div></div>
+  </div>
+  <p><button id="resetquiz" type="button">Zamíchat a začít znovu</button></p>
+  <p class="note">Barvy se zobrazí až po správném spojení. Čísla dvojic pomáhají rozlišit podobné odstíny.</p>
+`);
+const matchPalette = [
+ ['#ffe2d5','#b7694e'],['#fff0bd','#99721d'],['#f5d6e0','#a65f78'],
+ ['#ffdab0','#ac7233'],['#f1dfcf','#947154'],['#ffd4c8','#ae5948'],
+ ['#fbe5a0','#9b7419'],['#f7d8c0','#a96b40'],['#f7d9d4','#a8645c'],
+ ['#fce8d9','#aa7654'],['#efd7c4','#91674b'],['#f8e6c6','#a48042']
+];
+let matchSelected=null, matchCount=0, matchErrors=0;
+function matchShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function matchStats(){
+ $('matchscore').textContent=`${matchCount} / ${pairs.length} dvojic`;
+ $('matcherrors').textContent=`Chybné pokusy: ${matchErrors}`;
+ $('matchprogress').value=matchCount;
+}
+function matchClick(b){
+ if(b.disabled)return;
+ if(matchSelected===b){b.setAttribute('aria-pressed','false');matchSelected=null;$('quizresult').textContent='Výběr zrušen. Vyber rámeček.';return;}
+ if(!matchSelected||matchSelected.dataset.side===b.dataset.side){
+   if(matchSelected)matchSelected.setAttribute('aria-pressed','false');
+   matchSelected=b;b.setAttribute('aria-pressed','true');
+   $('quizresult').textContent=b.dataset.side==='term'?'Vyber odpovídající popis.':'Vyber odpovídající pojem.';return;
+ }
+ const a=matchSelected;a.setAttribute('aria-pressed','false');matchSelected=null;
+ if(a.dataset.pair===b.dataset.pair){
+   const idx=Number(b.dataset.pair), colors=matchPalette[idx];matchCount++;
+   for(const el of [a,b]){el.style.setProperty('--pair-bg',colors[0]);el.style.setProperty('--pair-border',colors[1]);el.disabled=true;const mark=document.createElement('span');mark.className='match-mark';mark.textContent='✓ Dvojice '+matchCount;el.append(mark);}
+   $('quizresult').textContent=matchCount===pairs.length?`Hotovo! Všech ${pairs.length} dvojic správně. Úspěšnost pokusů: ${Math.round(matchCount/(matchCount+matchErrors)*100)} %.`:`Správně: ${pairs[idx][0]}. Najdi další dvojici.`;
+ }else{
+   matchErrors++;for(const el of [a,b]){el.classList.add('wrong-pair');setTimeout(()=>el.classList.remove('wrong-pair'),650);}
+   $('quizresult').textContent='Tyto rámečky k sobě nepatří. Zkus jiné spojení.';
+ }
+ matchStats();
+}
+function buildQuiz(){
+ matchSelected=null;matchCount=0;matchErrors=0;
+ for(const [side,id,col] of [['term','matchterms',0],['def','matchdefs',1]]){
+   const root=$(id);root.replaceChildren();
+   matchShuffle(pairs.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.type='button';b.className='match-card';b.dataset.side=side;b.dataset.pair=i;b.setAttribute('aria-pressed','false');b.textContent=pairs[i][col];b.onclick=()=>matchClick(b);root.append(b);});
+ }
+ $('quizresult').textContent='Vyber libovolný rámeček.';matchStats();
+}
+$('resetquiz').onclick=buildQuiz;
+buildQuiz();
+
+const whyTexts=["Červené krvinky zásobují tkáně kyslíkem. Když je málo hemoglobinu nebo krvinek, může se projevit únava či horší snášení námahy. Díky modelu pochopíš, proč potřebujeme železo pro tvorbu hemoglobinu a proč se krev musí průběžně obnovovat. Z kalkulačky nelze určit, zda máš chudokrevnost.", "Tep, krevní tlak a srdeční výdej jsou různé údaje. V praxi se s nimi setkáš u lékaře, při sportu i v chytrých hodinkách. Naučíš se, proč samotný rychlý tep nestačí k určení tlaku a jak změny průtoku pomáhají zásobovat orgány kyslíkem.", "Při pohybu potřebují svaly více kyslíku a srdce na to reaguje. Po skončení zátěže se organismus postupně vrací k výchozímu stavu. Porovnáním modelových grafů pochopíš, proč je užitečné přizpůsobit zátěž a odpočinek vlastní kondici; z jediného grafu ale nelze spolehlivě určit zdraví člověka.", "Zdravé tepny přivádějí kyslík do orgánů. Aterosklerotický plát může omezit průtok nebo prasknout a vést k tvorbě sraženiny. Pochopíš, proč mají pohyb, nekouření a pestrá strava význam pro dlouhodobé zdraví cév a proč je třeba rychle jednat při podezření na infarkt či mrtvici.", "Srdce může bít rychle, pomalu nebo nepravidelně. Při sportu je rychlejší tep běžný, některé poruchy rytmu však vyžadují lékařské vyšetření. Naučíš se rozlišovat rychlost a pravidelnost a chápat, proč se používá poslech srdce a EKG. Z této zvukové simulace diagnózu nezjistíš.", "Při dlouhém stání nebo sezení se může krev více hromadit v žilách dolních končetin. Střídavé stahy a uvolnění lýtkových svalů spolu se žilními chlopněmi podporují návrat krve k srdci. Pochopíš, proč má smysl při dlouhé cestě občas projít se nebo pohybovat chodidly a jak nedovírající chlopně souvisejí se zpětným tokem a křečovými žilami.", "Při transfuzi červených krvinek je důležité, aby protilátky příjemce nereagovaly s antigeny dárce. Pochopíš, proč se krevní skupiny zjišťují a proč se před podáním krve dělají laboratorní zkoušky. Závěrečný test ověřuje pouze systém AB0; simulátor navíc ukazuje RhD jako rozšíření.", "Když rozumíš zdravotním pojmům, snáze poznáš rozdíl mezi zvýšeným tlakem, poruchou rytmu a uzávěrem cévy. Některé příznaky vyžadují rychlou pomoc: například náhlá porucha řeči nebo tlak na hrudi s dušností. Při podezření na infarkt či mrtvici volej 155. Přiřazovačka učí pojmy, nikoli samostatnou diagnostiku."];
+const practiceQuestions=[["Proč v ustáleném stavu počet erytrocytů stále neroste?", "Staré zanikají přibližně stejně rychle, jako vznikají nové.", "Erytrocyty se vůbec neobnovují.", "Krev se při každém tepu spotřebuje.", "Nové vznikají jen po úrazu.", "Tvorba v kostní dřeni a odstraňování starých krvinek se vyrovnávají."], ["Změň pouze cévní odpor na vyšší hodnotu. Co se v modelu stane se středním tlakem?", "Zvýší se.", "Sníží se.", "Vždy zůstane stejný.", "Stane se z něj tepová frekvence.", "Při stejném výdeji větší odpor zvyšuje modelový střední tlak."], ["Proč při běhu obvykle stoupá tep?", "Svaly potřebují větší přísun kyslíku a živin.", "Tělo okamžitě vytvoří více litrů krve.", "Srdce přestane plnit komory.", "Krev přestane proudit cévami.", "Srdeční výdej se přizpůsobuje potřebám pracujících tkání."], ["Co v modelu způsobí zmenšení průměru ideální trubice při stejném tlakovém rozdílu?", "Větší odpor a menší průtok.", "Menší odpor a větší průtok.", "Stejný odpor i průtok.", "Změnu krevní skupiny.", "U ideální trubice se průtok výrazně snižuje při zmenšení průsvitu."], ["Může být rychlý tep pravidelný?", "Ano, například při běhu.", "Ne, každý rychlý rytmus je nepravidelný.", "Ano, ale pouze ve spánku.", "Ne, tep nelze zrychlit.", "Rychlost a pravidelnost jsou různé vlastnosti rytmu."], ["Při stahu lýtkových svalů a zdravých chlopních se v modelu děje co?", "Žíla se stlačí, horní chlopeň se otevře a dolní zavře.", "Žíla se rozšíří a obě chlopně se zavřou.", "Dolní chlopeň se otevře a krev teče dolů.", "Svaly zmizí a krev se zastaví.", "Stlačení zvyšuje místní tlak a chlopně usměrní tok vzhůru."], ["V systému AB0 má příjemce B protilátky proti kterému antigenu?", "A", "B", "A i B", "Ani A, ani B", "Skupina B má běžně anti-A."], ["Jaký je rozdíl mezi trombózou a embolií?", "Trombus vzniká na místě, embolus je materiál přenesený proudem krve.", "Jde vždy o totéž.", "Trombóza je nízký tlak.", "Embolie je srdeční šelest.", "Embolie nastane, když přenesený materiál ucpe cévu."]];
+const finalBank=[["Kde se tvoří nové červené krvinky?", "V červené kostní dřeni.", "V žilních chlopních.", "V krevní plazmě.", "V srdečních komorách.", "Krvinky vznikají krvetvorbou v kostní dřeni."], ["Jaká je hlavní funkce hemoglobinu v erytrocytech?", "Vazba a přenos kyslíku.", "Tvorba protilátek.", "Otevírání chlopní.", "Tvorba fibrinu.", "Hemoglobin umožňuje přenos kyslíku v krvi."], ["Proč nelze u všech dospělých odhadnout objem krve stejným počtem ml/kg?", "Záleží i na tělesné stavbě.", "Objem krve je u všech přesně stejný.", "Krevní skupina určuje objem krve.", "Objem krve je stejný jako hmotnost srdce.", "Přepočet pouze podle hmotnosti je orientační; tělesná stavba ovlivňuje odhad."], ["Tep je 70/min a tepový objem 70 ml. Jaký je minutový výdej?", "4,9 l/min", "0,49 l/min", "49 l/min", "140 l/min", "70 × 70 ml = 4900 ml = 4,9 l/min."], ["Tep se zdvojnásobí a tepový objem klesne na polovinu. Co se stane s výdejem?", "Zůstane stejný.", "Zdvojnásobí se.", "Klesne na polovinu.", "Stane se nulovým.", "Výdej je součin obou veličin."], ["Z rychlého tepu samotného lze určit krevní tlak?", "Ne, záleží také na tepovém objemu a odporu cév.", "Ano, rychlý tep vždy znamená vysoký tlak.", "Ano, tep a tlak mají stejné jednotky.", "Ano, tlak je vždy dvojnásobek tepu.", "Tep je frekvence, tlak je síla na jednotku plochy a závisí na více faktorech."], ["Co se při dynamické námaze obvykle děje s cévami v pracujících svalech?", "Rozšiřují se a umožňují větší průtok.", "Všechny se uzavřou.", "Mění se na žíly.", "Přestávají vést krev.", "Rozšíření cév podporuje prokrvení pracujících svalů."], ["Co modelový graf obvykle ukazuje po skončení běhu?", "Tep postupně klesá směrem ke klidové hodnotě.", "Tep se ihned zastaví.", "Tep musí zůstat trvale na maximu.", "Tep se už nemění.", "Organismus se postupně zotavuje."], ["Lze podle jediného modelového grafu zotavení určit kondici konkrétního žáka?", "Ne, je ilustrační a skutečnou reakci ovlivňuje více faktorů.", "Ano, přesně určí kondici každého.", "Ano, pokud je graf barevný.", "Ano, bez jakéhokoli měření.", "Modelová data nejsou diagnostický nástroj."], ["Kde vzniká aterosklerotický plát?", "Ve stěně tepny.", "V dutině srdeční komory jako normální chlopeň.", "V kostní dřeni.", "Pouze ve stěně žíly.", "Ateroskleróza postihuje tepny."], ["Co může následovat po narušení povrchu aterosklerotického plátu?", "Vznik krevní sraženiny.", "Změna skupiny AB0.", "Okamžité vytvoření nové tepny.", "Trvalé vyléčení plátu.", "Narušení plátu může spustit trombózu."], ["Odpor ideální trubice při zmenšení průměru na polovinu vzroste 16×. Platí totéž automaticky pro celé tělo?", "Ne, jde o zjednodušený model jedné trubice.", "Ano, odpor celého těla vždy vzroste 16×.", "Ano, i když jde o jedinou malou cévu.", "Ne, protože odpor neexistuje.", "Cévní síť a regulace průtoku jsou složitější."], ["Jak se nazývá zpomalená srdeční frekvence vzhledem k věku a situaci?", "Bradykardie", "Tachykardie", "Hypertenze", "Trombóza", "Bradykardie znamená pomalou srdeční frekvenci."], ["Co odlišuje srdeční šelest od nepravidelného rytmu?", "Šelest je zvuk související s prouděním krve.", "Šelest je vždy zástava srdce.", "Šelest je druh krevní skupiny.", "Šelest je tlak v žilách.", "Šelest nemusí být nemoc ani porucha pravidelnosti rytmu."], ["Co lze vyčíst ze syntetické zvukové ukázky v laboratoři?", "Rozdíly v tempu a rozestupech modelových úderů.", "Přesnou diagnózu žáka.", "Krevní tlak člověka.", "Skutečné EKG pacienta.", "Ukázky napodobují princip rytmu, nejsou klinické nahrávky."], ["Co se děje při uvolnění svalu mezi dvěma zdravými chlopněmi?", "Žíla se plní zespodu, horní chlopeň omezuje zpětný tok.", "Žíla zůstane trvale stlačená.", "Krev musí vytékat výhradně dolů.", "Obě chlopně musí vždy zůstat zavřené.", "Při poklesu místního tlaku se dolní chlopeň otevírá a horní brání refluxu."], ["Co se může stát, když žilní chlopně nedovírají?", "Část krve může proudit zpět.", "Krev okamžitě změní barvu na modrou.", "Žíly se přemění na tepny.", "Lýtkové svaly přestanou existovat.", "Nedostatečné dovírání umožňuje reflux a může zhoršit žilní návrat."], ["Proč při dlouhém sezení pomáhá pohyb chodidel?", "Aktivuje svalovou pumpu a podporuje žilní návrat.", "Zcela nahradí činnost srdce.", "Zastaví krevní oběh v nohách.", "Zvýší tvorbu všech protilátek.", "Opakovaný stah a uvolnění podporuje proudění krve."], ["Které antigeny AB0 jsou na krvinkách skupiny AB?", "A i B", "Jen A", "Jen B", "Ani A, ani B", "Skupina AB nese oba antigeny systému AB0."], ["Krev se shlukuje s anti-A, nikoli s anti-B; kontrola je negativní. Jaká je skupina AB0?", "A", "B", "AB", "0", "Reakce s anti-A prokazuje antigen A."], ["V modelu AB0: proč nelze podat erytrocyty A příjemci B?", "Anti-A příjemce mohou reagovat s antigenem A dárce.", "Příjemce B nemá žádné protilátky.", "Erytrocyty A nenesou žádné antigeny.", "Krevní skupiny mají vliv jen na tep.", "Před transfuzí se kontrolují i jiné antigeny a protilátky; zde řešíme pouze AB0."], ["Co znamená infarkt myokardu?", "Odumírání části srdeční svaloviny z nedostatečného krevního zásobení.", "Zánět lýtkového svalu.", "Jakýkoli rychlý tep.", "Zvětšení mízní uzliny.", "Příčinou bývá uzávěr věnčité tepny."], ["Člověk má náhle pokleslý koutek a obtížně mluví. Co uděláš?", "Okamžitě zavolám 155.", "Počkám do druhého dne.", "Nechám ho běhat.", "Dám mu jídlo a nebudu nic řešit.", "Jde o možné příznaky cévní mozkové příhody. Je potřeba rychlá pomoc."], ["Proč může být hypertenze nebezpečná i bez příznaků?", "Dlouhodobě zatěžuje cévy a orgány.", "Bez bolesti neexistuje žádné riziko.", "Vždy okamžitě způsobí krvácení.", "Zastaví tvorbu erytrocytů.", "Zvýšený tlak může dlouho probíhat bez zjevných potíží."]];
+
+const labStations=[...document.querySelectorAll('.station')];const labTopics=labStations.map(d=>d.querySelector('summary').textContent);const practiced=new Set();
+function makeCheck(q,name,num){const field=document.createElement('fieldset');field.className='check-question';const legend=document.createElement('legend');legend.textContent=(num?num+'. ':'')+q[0];field.append(legend);for(const idx of matchShuffle([1,2,3,4])){const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name=name;input.value=String(idx);label.append(input,document.createTextNode(q[idx]));field.append(label)}const fb=document.createElement('div');fb.className='check-feedback';fb.setAttribute('role','status');field.append(fb);return field;}
+function chosen(field){return field.querySelector('input:checked')?.value||''}
+function checkFeedback(field,q,showCorrect){const answer=chosen(field),ok=answer==='1';for(const label of field.querySelectorAll('label')){const v=label.querySelector('input').value;label.classList.toggle('right',v==='1'&&(ok||showCorrect));label.classList.toggle('wrong',v===answer&&!ok)}const fb=field.querySelector('.check-feedback');fb.textContent=ok?'✓ Správně. '+q[5]:!answer?(showCorrect?'Nevyplněno. Správně: '+q[1]+' '+q[5]:'Nejprve vyber odpověď.'):showCorrect?'✗ Správně: '+q[1]+' '+q[5]:'✗ Zkus to znovu. '+q[5];return ok;}
+labStations.forEach((d,i)=>{const content=d.querySelector('.content'),why=document.createElement('div');why.className='why';const b=document.createElement('b');b.textContent='Proč je důležité se v tom orientovat?';const p=document.createElement('p');p.textContent=whyTexts[i];p.style.marginBottom='0';why.append(b,p);content.prepend(why);const block=document.createElement('section');block.className='practice-block';const h=document.createElement('h2');h.textContent='Ověř si porozumění';const field=makeCheck(practiceQuestions[i],'practice'+i,0);const check=document.createElement('button');check.type='button';check.textContent='Zkontrolovat odpověď';check.onclick=()=>{if(checkFeedback(field,practiceQuestions[i],false))practiced.add(i);else practiced.delete(i);$('practiceCount').textContent=`Správně ověřeno ${practiced.size}/8 stanovišť · bez bodů do testu`;};field.addEventListener('change',()=>{field.querySelectorAll('label').forEach(l=>l.classList.remove('right','wrong'));field.querySelector('.check-feedback').textContent='';practiced.delete(i);$('practiceCount').textContent=`Správně ověřeno ${practiced.size}/8 stanovišť · bez bodů do testu`;});block.append(h,field,check);content.append(block)});
+let finalItems=[],finalSubmitted=false,reportText='';
+function finalProgress(){ $('finalProgress').textContent=`Zodpovězeno ${finalItems.filter(x=>chosen(x.field)).length}/${finalBank.length}`; }
+function beginFinal(){if(finalItems.length&&!finalSubmitted&&!confirm('Zahájit nový pokus? Neodevzdané odpovědi se smažou.'))return;finalItems=[];finalSubmitted=false;$('report').hidden=true;$('report').replaceChildren();$('finalQuestions').replaceChildren();for(const [n,idx] of matchShuffle(finalBank.map((_,i)=>i)).entries()){const q=finalBank[idx],field=makeCheck(q,'final'+idx,n+1);field.addEventListener('change',finalProgress);$('finalQuestions').append(field);finalItems.push({idx,q,field})}$('finalActions').hidden=false;$('gradeFinal').disabled=false;$('beginFinal').textContent='Nový pokus';finalProgress();}
+$('beginFinal').onclick=beginFinal;
+$('gradeFinal').onclick=()=>{if(finalSubmitted||!finalItems.length)return;const missing=finalItems.filter(x=>!chosen(x.field)).length;if(missing&&!confirm(`Nevyplněno ${missing} otázek (0 bodů). Odevzdat?`))return;finalSubmitted=true;const scores=Array(8).fill(0),errors=[];for(const {idx,q,field} of finalItems){const val=chosen(field);if(checkFeedback(field,q,true))scores[Math.floor(idx/3)]++;else errors.push(`${q[0]} — tvoje odpověď: ${val?q[+val]:'nevyplněno'}; správně: ${q[1]} ${q[5]}`);field.querySelectorAll('input').forEach(x=>x.disabled=true)}const points=scores.reduce((a,b)=>a+b,0),pct=Math.round(points/24*100),report=$('report');report.hidden=false;report.innerHTML=`<h2>Výsledkový protokol</h2><div class="score-big">${pct} %</div><p><b>${points}/24 bodů</b> · nevyplněno: ${missing}</p><p>${points===24?'Všechna témata zvládnuta v tomto pokusu.':pct>=70?'Dobrý základ. Zopakuj témata, kde máš mezery.':'Vrať se k doporučeným stanovištím a zkus nový pokus.'}</p>`;const lines=[`Kardiologická laboratoř: ${points}/24 (${pct} %)`,`Nevyplněno: ${missing}`];scores.forEach((c,i)=>{const row=document.createElement('div');row.className='report-topic';const title=document.createElement('p');title.textContent=`${labTopics[i]}: ${c}/3 (${Math.round(c/3*100)} %)`;title.style.fontWeight='bold';const bar=document.createElement('div');bar.className='topic-bar';const span=document.createElement('span');span.style.width=(c/3*100)+'%';bar.append(span);row.append(title,bar);if(c<3){const btn=document.createElement('button');btn.className='secondary';btn.textContent='Zopakovat stanoviště '+(i+1);btn.onclick=()=>{labStations[i].open=true;labStations[i].scrollIntoView({block:'start',behavior:'smooth'})};row.append(btn)}report.append(row);lines.push(title.textContent)});const h=document.createElement('h3');h.textContent='Co ještě zopakovat';report.append(h);if(errors.length){const ul=document.createElement('ul');for(const error of errors){const li=document.createElement('li');li.textContent=error;ul.append(li)}report.append(ul)}else report.append(document.createTextNode('Všechny odpovědi správně.'));reportText=lines.concat(errors).join('\n');const copy=document.createElement('button');copy.textContent='Zkopírovat výsledek';copy.onclick=async()=>{try{await navigator.clipboard.writeText(reportText);copy.textContent='Zkopírováno'}catch{const t=document.createElement('textarea');t.value=reportText;t.readOnly=true;t.style.width='100%';report.append(t);t.select();copy.textContent='Zkopíruj označený text ručně'}};const print=document.createElement('button');print.className='secondary';print.textContent='Tisk / uložit jako PDF';print.onclick=()=>window.print();const retry=document.createElement('button');retry.className='secondary';retry.textContent='Nový pokus';retry.onclick=()=>{beginFinal();$('assessment').scrollIntoView({behavior:'smooth'})};report.append(copy,print,retry);$('gradeFinal').disabled=true;report.scrollIntoView({behavior:'smooth'});};
+</script>
+</body>
+</html>
