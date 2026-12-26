@@ -777,5 +777,908 @@ const THEORY_PHOTOS = {
         "taxonLabel": ""
       }
     ]
+  },
+  "zavornatky": {
+    "latin": "Clausiliidae",
+    "photos": [
+      {
+        "file": "Clausiliidae - Clausilia bidentata crenulata-5.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Clausiliidae_-_Clausilia_bidentata_crenulata-5.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Clausiliidae_-_Clausilia_bidentata_crenulata-5.JPG/960px-Clausiliidae_-_Clausilia_bidentata_crenulata-5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Clausiliidae_-_Clausilia_bidentata_crenulata-5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Hectonichus",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Clausilia bidentata crenulata, detail zřetelně vřetenovité ulity. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Clausilia bidentata crenulata"
+      }
+    ]
+  },
+  "pokoutnici": {
+    "latin": "Agelenidae",
+    "photos": [
+      {
+        "file": "Eratigena atrica.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Eratigena_atrica.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Eratigena_atrica.jpg/960px-Eratigena_atrica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Eratigena_atrica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "OJJ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Eratigena atrica (pokoutník tmavý) na české zdrojové fotografii, jasně zřetelný tvar a kresba zadečku. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Pokoutník tmavý (Eratigena atrica)"
+      }
+    ]
+  },
+  "stirci": {
+    "latin": "Pseudoscorpiones",
+    "photos": [
+      {
+        "file": "Chelifer cancroides 8604300.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chelifer_cancroides_8604300.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Chelifer_cancroides_8604300.jpg/960px-Chelifer_cancroides_8604300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Chelifer_cancroides_8604300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Ryan Hodnett",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Chelifer cancroides, velká klepítka, článkovaný zadeček bez ocasu. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Chelifer cancroides"
+      }
+    ]
+  },
+  "rybenky": {
+    "latin": "Zygentoma",
+    "photos": [
+      {
+        "file": "Silberfischchen.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Silberfischchen.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Silberfischchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Silberfischchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Sebastian Stabinger",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Zřetelná zúžená šupinatá silueta, tři koncové štěty a tykadla; zdroj používá synonymní tvar Lepisma saccharinum. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Rybenka domácí (Lepisma saccharina)"
+      }
+    ]
+  },
+  "sidla": {
+    "latin": "Aeshnidae",
+    "photos": [
+      {
+        "file": "Southern Hawker Dragonfly Bavaria Germany.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Southern_Hawker_Dragonfly_Bavaria_Germany.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Southern_Hawker_Dragonfly_Bavaria_Germany.jpg/960px-Southern_Hawker_Dragonfly_Bavaria_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Southern_Hawker_Dragonfly_Bavaria_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Ebertakis",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Aeshna cyanea, dobře viditelný dlouhý skvrnitý zadeček, dvě dvojice křídel. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Šídlo modré (Aeshna cyanea)"
+      }
+    ]
+  },
+  "bruslarky": {
+    "latin": "Gerridae",
+    "photos": [
+      {
+        "file": "Gerris.lacustris.couple.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Gerris.lacustris.couple.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Gerris.lacustris.couple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Gerris.lacustris.couple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "James Lindsey at  Ecology of Commanster",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Pár Gerris lacustris se zřetelnými dlouhými končetinami na hladině. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Gerris lacustris"
+      }
+    ]
+  },
+  "chrostici-larvy": {
+    "latin": "Trichoptera",
+    "photos": [
+      {
+        "file": "Limnephilus vittatus larva 34714341.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Limnephilus_vittatus_larva_34714341.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Limnephilus_vittatus_larva_34714341.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Limnephilus_vittatus_larva_34714341.jpg",
+        "author": "David Tempelman",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "larva",
+        "verificationNote": "Larva z čeledi Limnephilidae s hlavou a končetinami vystupujícími z protáhlé schránky; příklad řádu Trichoptera.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Larva chrostíka"
+      },
+      {
+        "file": "Trichoptera (3).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Trichoptera_(3).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Trichoptera_%283%29.jpg/960px-Trichoptera_%283%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Trichoptera_%283%29.jpg",
+        "author": "Marija Gajić",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "larva",
+        "verificationNote": "Odlišný typ schránky z kamínků ve vodě; vpravo u schránky patrná hlava larvy. Reprezentant řádu, nikoli určení druhu.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Larva chrostíka"
+      }
+    ]
+  },
+  "cervotoc-pronikavy": {
+    "latin": "Anobium punctatum",
+    "photos": [
+      {
+        "file": "Anobium-punctatum-01-fws.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Anobium-punctatum-01-fws.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Anobium-punctatum-01-fws.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Anobium-punctatum-01-fws.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Francisco Welter-Schultes",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Anobium punctatum, detail válcovitého těla s výrazně klenutým štítem a rýhovanými krovkami. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Červotoč pronikavý"
+      }
+    ]
+  },
+  "zlatohlavci": {
+    "latin": "Cetoniinae",
+    "photos": [
+      {
+        "file": "iNaturalist 707802170",
+        "source": "https://www.inaturalist.org/photos/707802170",
+        "observationUrl": "https://www.inaturalist.org/observations/386575648",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/707802170/original.jpg",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/707802170/original.jpg",
+        "author": "Petr Harant",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Dorzální pohled s typickým štítkem a bílými skvrnkami krovek, určení doloženo zdrojem. Research Grade iNaturalist, taxon a licence doložené GBIF.",
+        "licenseEvidence": "https://www.gbif.org/occurrence/6479560310",
+        "expertReview": "pending author review",
+        "taxonLabel": "Zlatohlávek zlatý (Cetonia aurata)"
+      },
+      {
+        "file": "iNaturalist 437358752",
+        "source": "https://www.inaturalist.org/photos/437358752",
+        "observationUrl": "https://www.inaturalist.org/observations/245126685",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/437358752/original.jpeg",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/437358752/original.jpeg",
+        "author": "Pavel Kacl",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Bronzově kovová barevná varianta na květu, určení doloženo zdrojem. Research Grade iNaturalist, taxon a licence doložené GBIF.",
+        "licenseEvidence": "https://www.gbif.org/occurrence/4952567424",
+        "expertReview": "pending author review",
+        "taxonLabel": "Zlatohlávek zlatý (Cetonia aurata)"
+      },
+      {
+        "file": "iNaturalist 707816335",
+        "source": "https://www.inaturalist.org/photos/707816335",
+        "observationUrl": "https://www.inaturalist.org/observations/386575666",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/707816335/original.jpg",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/707816335/original.jpg",
+        "author": "Petr Harant",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-26",
+        "linkChecked": "2026-12-26",
+        "visualChecked": "2026-12-26",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Kovově zelený zlatohlávek s bílými příčnými skvrnami na krovkách při krmení na květu. Research Grade iNaturalist, taxon a licence doložené GBIF.",
+        "licenseEvidence": "https://www.gbif.org/occurrence/6481119012",
+        "expertReview": "pending author review",
+        "taxonLabel": "Zlatohlávek zlatý (Cetonia aurata)"
+      }
+    ]
+  },
+  "zavijeci-moucny-paprikovy": {
+    "latin": "Pyralidae",
+    "photos": [
+      {
+        "file": "Plodia interpunctella - Indianmeal moth.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Plodia_interpunctella_-_Indianmeal_moth.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Plodia_interpunctella_-_Indianmeal_moth.jpg/960px-Plodia_interpunctella_-_Indianmeal_moth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Plodia_interpunctella_-_Indianmeal_moth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Mvuijlst",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Plodia interpunctella, typické dvoubarevné přední křídlo s tmavší měděnou částí. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Zavíječ paprikový (Plodia interpunctella)"
+      },
+      {
+        "file": "Ephestia.kuehniella.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ephestia.kuehniella.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ephestia.kuehniella.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ephestia.kuehniella.jpg",
+        "author": "Sarefo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Zavíječ moučný (Ephestia kuehniella), preparát",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "colci": {
+    "latin": "",
+    "photos": [
+      {
+        "file": "Triturus alpestris.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Triturus_alpestris.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Triturus_alpestris.jpg/960px-Triturus_alpestris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Triturus_alpestris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "I,  Anevrisme",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Samec ve vodním šatu, modré boky s černými skvrnami a oranžová spodina. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Čolek horský (Ichthyosaura alpestris)"
+      },
+      {
+        "file": "Triturus vulgaris.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Triturus_vulgaris.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Triturus_vulgaris.jpg/960px-Triturus_vulgaris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Triturus_vulgaris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "I,  Anevrisme",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Dospělá samice ve vodním prostředí, štíhlý trup, hnědavé boky a štíhlá hlava. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Čolek obecný (Lissotriton vulgaris)"
+      }
+    ]
+  },
+  "kunky": {
+    "latin": "Bombina",
+    "photos": [
+      {
+        "file": "BombinaBombinaCallingMale.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:BombinaBombinaCallingMale.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/BombinaBombinaCallingMale.jpg/960px-BombinaBombinaCallingMale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/BombinaBombinaCallingMale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Christian Fischer",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Samec Bombina bombina při volání, dva snímky stejného jedince; viditelná tmavá kůže a oranžové skvrny pod hrdlem. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Kuňka obecná (Bombina bombina)"
+      }
+    ]
+  },
+  "skokani-hnedi-a-zeleni": {
+    "latin": "Ranidae",
+    "photos": [
+      {
+        "file": "European Common Frog Rana temporaria.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/European_Common_Frog_Rana_temporaria.jpg/960px-European_Common_Frog_Rana_temporaria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/European_Common_Frog_Rana_temporaria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Richard Bartz , Munich aka  Makro Freak   Image:MFB.jpg",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Rana temporaria, zřetelně dlouhé zadní nohy, tmavá spánková skvrna. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Skokan hnědý (Rana temporaria)"
+      },
+      {
+        "file": "2017.06.11.-02-Anglerteiche-Rimbach--Seefrosch.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2017.06.11.-02-Anglerteiche-Rimbach--Seefrosch.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2017.06.11.-02-Anglerteiche-Rimbach--Seefrosch.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/2017.06.11.-02-Anglerteiche-Rimbach--Seefrosch.jpg",
+        "author": "Andreas Eichler",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Skokan skřehotavý (Pelophylax ridibundus)",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "polaci": {
+    "latin": "Aythya",
+    "photos": [
+      {
+        "file": "Common Pochard Aythya ferina Male by Dr. Raju Kasambe DSCN9777 (1).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_Pochard_Aythya_ferina_Male_by_Dr._Raju_Kasambe_DSCN9777_(1).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Common_Pochard_Aythya_ferina_Male_by_Dr._Raju_Kasambe_DSCN9777_%281%29.jpg/960px-Common_Pochard_Aythya_ferina_Male_by_Dr._Raju_Kasambe_DSCN9777_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Common_Pochard_Aythya_ferina_Male_by_Dr._Raju_Kasambe_DSCN9777_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Dr. Raju Kasambe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Samec s rezavou hlavou a typickou šedou kresbou boků. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Polák velký (Aythya ferina)"
+      },
+      {
+        "file": "Tufted-Duck-male-female.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Tufted-Duck-male-female.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tufted-Duck-male-female.jpg/960px-Tufted-Duck-male-female.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Tufted-Duck-male-female.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Andreas Trepte",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Složený snímek samce i samice stejného druhu s typickou chocholkou. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Polák chocholačka (Aythya fuligula)"
+      }
+    ]
+  },
+  "potapky": {
+    "latin": "Podicipedidae",
+    "photos": [
+      {
+        "file": "Eared-Grebe (cropped).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Eared-Grebe_(cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Eared-Grebe_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Eared-Grebe_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Alan D. Wilson",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Černá hlava a krk, zlatavé prodloužené peří kolem oka, červené oko. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Potápka černokrká (Podiceps nigricollis)"
+      },
+      {
+        "file": "Little grebe Zwergtaucher.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Little_grebe_Zwergtaucher.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Little_grebe_Zwergtaucher.jpg/960px-Little_grebe_Zwergtaucher.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Little_grebe_Zwergtaucher.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Andreas Trepte",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Malé zavalité tělo, kaštanový krk a žlutavý koutek zobáku. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Potápka malá (Tachybaptus ruficollis)"
+      },
+      {
+        "file": "Чомга-мать с ребёнком, Царицыно.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%BE%D0%BC%D0%B3%D0%B0-%D0%BC%D0%B0%D1%82%D1%8C_%D1%81_%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%BE%D0%BC,_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%D0%A7%D0%BE%D0%BC%D0%B3%D0%B0-%D0%BC%D0%B0%D1%82%D1%8C_%D1%81_%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%BE%D0%BC%2C_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.jpg/960px-%D0%A7%D0%BE%D0%BC%D0%B3%D0%B0-%D0%BC%D0%B0%D1%82%D1%8C_%D1%81_%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%BE%D0%BC%2C_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%D0%A7%D0%BE%D0%BC%D0%B3%D0%B0-%D0%BC%D0%B0%D1%82%D1%8C_%D1%81_%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%BE%D0%BC%2C_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Dion Art",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Dospělec s límcem a růžky u pruhovaného mláděte. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Potápka roháč (Podiceps cristatus)"
+      }
+    ]
+  },
+  "rackove": {
+    "latin": "Laridae",
+    "photos": [
+      {
+        "file": "Chroicocephalus ridibundus (summer).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_(summer).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chroicocephalus_ridibundus_%28summer%29.jpg/960px-Chroicocephalus_ridibundus_%28summer%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Chroicocephalus_ridibundus_%28summer%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "© Hans Hillewaert",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Hnízdní šat: hnědá kapuce, bílý krk, červené nohy a zobák. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Racek chechtavý (Chroicocephalus ridibundus)"
+      }
+    ]
+  },
+  "netopyr-velky": {
+    "latin": "Myotis myotis",
+    "photos": [
+      {
+        "file": "Myotis.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Myotis.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Myotis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Myotis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Urheber: Manuel Werner, Germany, Wikipedia-Kontakt:  http://de.wikipedia.org/wiki/Benutzer:Werner,_Deutschland",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-25",
+        "linkChecked": "2026-12-25",
+        "visualChecked": "2026-12-25",
+        "modified": false,
+        "stage": "adult",
+        "verificationNote": "Myotis myotis z evropského zdroje, zřetelná hlava s ušima a křídelní blány. Ověřeno vizuálně a podle popisu/kategorie souboru Wikimedia Commons.",
+        "expertReview": "pending author review",
+        "taxonLabel": "Netopýr velký"
+      }
+    ]
+  },
+  "nitenky": {
+    "latin": "Tubificinae",
+    "photos": [
+      {
+        "file": "Sludge worm (265 31) Total preparation.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sludge_worm_(265_31)_Total_preparation.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sludge_worm_(265_31)_Total_preparation.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sludge_worm_(265_31)_Total_preparation.jpg",
+        "author": "Josef Reischig",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Nitěnka obecná (Tubifex tubifex), mikroskopický preparát",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "krizak-mostni": {
+    "latin": "Larinioides sclopetarius",
+    "photos": [
+      {
+        "file": "20220713 Larinioides sclopetarius 01.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:20220713_Larinioides_sclopetarius_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/20220713_Larinioides_sclopetarius_01.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/20220713_Larinioides_sclopetarius_01.jpg",
+        "author": "Livia Rasp",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "meta-temnostni": {
+    "latin": "Meta menardi",
+    "photos": [
+      {
+        "file": "Meta menardi.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Meta_menardi.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Meta_menardi.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Meta_menardi.jpg",
+        "author": "Oio154",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "tresavka-sekacovita": {
+    "latin": "Pholcus opilionoides",
+    "photos": [
+      {
+        "file": "Cellar spider (Vys.) (21569931606).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Cellar_spider_(Vys.)_(21569931606).jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cellar_spider_(Vys.)_(21569931606).jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cellar_spider_(Vys.)_(21569931606).jpg",
+        "author": "David Short",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "zakozka-svrabova": {
+    "latin": "Sarcoptes scabiei",
+    "photos": [
+      {
+        "file": "Sarcoptes-scabiei.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Sarcoptes-scabiei.JPG",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarcoptes-scabiei.JPG?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarcoptes-scabiei.JPG",
+        "author": "Alan R Walker",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Mikrofotografie zákožky",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "ves-satni": {
+    "latin": "Pediculus humanus corporis",
+    "photos": [
+      {
+        "file": "Body lice.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Body_lice.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Body_lice.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Body_lice.jpg",
+        "author": "Janice Harney Carr / CDC",
+        "license": "Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Samec vši šatní",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "dlouhoretka-obecna": {
+    "latin": "Bembix rostrata",
+    "photos": [
+      {
+        "file": "Bembix rostrata 01.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Bembix_rostrata_01.JPG",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bembix_rostrata_01.JPG?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bembix_rostrata_01.JPG",
+        "author": "AfroBrazilian",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "calounice": {
+    "latin": "Megachile",
+    "photos": [
+      {
+        "file": "Megachile centuncularis DU 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Megachile_centuncularis_DU_1.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Megachile_centuncularis_DU_1.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Megachile_centuncularis_DU_1.jpg",
+        "author": "Danilo Ugrnov",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Čalounice (Megachile centuncularis)",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "kutilka-obecna": {
+    "latin": "Sphex funerarius",
+    "photos": [
+      {
+        "file": "Sphex funerarius on Tamarix gallica 03.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sphex_funerarius_on_Tamarix_gallica_03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sphex_funerarius_on_Tamarix_gallica_03.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sphex_funerarius_on_Tamarix_gallica_03.jpg",
+        "author": "Christian Ferrer",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "cervotoc-chlebovy": {
+    "latin": "Stegobium paniceum",
+    "photos": [
+      {
+        "file": "Stegobium.paniceum.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Stegobium.paniceum.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Stegobium.paniceum.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stegobium.paniceum.jpg",
+        "author": "Sarefo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Preparovaný brouk",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "potapnik-vroubeny": {
+    "latin": "Dytiscus marginalis",
+    "photos": [
+      {
+        "file": "Dytiscus marginalis (52602370982).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dytiscus_marginalis_(52602370982).jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dytiscus_marginalis_(52602370982).jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dytiscus_marginalis_(52602370982).jpg",
+        "author": "Ben Sale",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "komar-pisklavy": {
+    "latin": "Culex pipiens",
+    "photos": [
+      {
+        "file": "Culex pipiens 01.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Culex_pipiens_01.JPG",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Culex_pipiens_01.JPG?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Culex_pipiens_01.JPG",
+        "author": "AfroBrazilian",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "holub-skalni": {
+    "latin": "Columba livia",
+    "photos": [
+      {
+        "file": "Columba livia (Rock Dove, wild), Duncansby Head, Caithness, Scotland 2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove%2C_wild)%2C_Duncansby_Head%2C_Caithness%2C_Scotland_2.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Columba_livia_(Rock_Dove%2C_wild)%2C_Duncansby_Head%2C_Caithness%2C_Scotland_2.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Columba_livia_(Rock_Dove%2C_wild)%2C_Duncansby_Head%2C_Caithness%2C_Scotland_2.jpg",
+        "author": "dipper12",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Divoký holub skalní ze Skotska",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "hyl-obecny": {
+    "latin": "Pyrrhula pyrrhula",
+    "photos": [
+      {
+        "file": "Pyrrhula pyrrhula.JPG",
+        "source": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula.JPG",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pyrrhula_pyrrhula.JPG?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pyrrhula_pyrrhula.JPG",
+        "author": "Arnstein Rønning",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "konopka-obecna": {
+    "latin": "Linaria cannabina",
+    "photos": [
+      {
+        "file": "Common Linnet - Linaria cannabina.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_Linnet_-_Linaria_cannabina.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_Linnet_-_Linaria_cannabina.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_Linnet_-_Linaria_cannabina.jpg",
+        "author": "caroline legg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "penice": {
+    "latin": "Sylvia",
+    "photos": [
+      {
+        "file": "Sylvia atricapilla male.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_male.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sylvia_atricapilla_male.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sylvia_atricapilla_male.jpg",
+        "author": "Michael Apel",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "Pěnice černohlavá (Sylvia atricapilla), samec",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "slavik-obecny": {
+    "latin": "Luscinia megarhynchos",
+    "photos": [
+      {
+        "file": "Luscinia megarhynchos Ticino.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_Ticino.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Luscinia_megarhynchos_Ticino.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Luscinia_megarhynchos_Ticino.jpg",
+        "author": "Noel Reynolds",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "strizlik-obecny": {
+    "latin": "Troglodytes troglodytes",
+    "photos": [
+      {
+        "file": "Wren - Troglodytes troglodytes.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wren_-_Troglodytes_troglodytes.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wren_-_Troglodytes_troglodytes.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Wren_-_Troglodytes_troglodytes.jpg",
+        "author": "caroline legg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "jezek-vychodni": {
+    "latin": "Erinaceus roumanicus",
+    "photos": [
+      {
+        "file": "Erinaceus roumanicus - 2011.09.10.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Erinaceus_roumanicus_-_2011.09.10.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Erinaceus_roumanicus_-_2011.09.10.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Erinaceus_roumanicus_-_2011.09.10.jpg",
+        "author": "DenesFeri",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "muflon": {
+    "latin": "Ovis gmelini musimon",
+    "photos": [
+      {
+        "file": "Bovidae Ovis gmelini musimon.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bovidae_Ovis_gmelini_musimon.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bovidae_Ovis_gmelini_musimon.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bovidae_Ovis_gmelini_musimon.jpg",
+        "author": "NasserHalaweh",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
+  },
+  "myval-severni": {
+    "latin": "Procyon lotor",
+    "photos": [
+      {
+        "file": "Procyon lotor 1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Procyon_lotor_1.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Procyon_lotor_1.jpg?width=960",
+        "originalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Procyon_lotor_1.jpg",
+        "author": "BS Thurner Hof",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "licenseChecked": "2026-12-26",
+        "modified": false,
+        "taxonLabel": "",
+        "verificationNote": "Taxon, autor a licence podle stránky souboru Wikimedia Commons; vizuální revize a načítání čekají."
+      }
+    ]
   }
 };
