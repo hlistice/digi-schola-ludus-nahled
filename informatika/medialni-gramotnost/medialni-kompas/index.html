@@ -536,7 +536,7 @@
     .skip {position:absolute;top:-100px;left:8px;z-index:100;background:var(--surface);padding:10px} .skip:focus{top:8px}
     .topbar {position:relative;background:var(--surface);border-bottom:1px solid var(--border);padding:.7rem 1rem;backdrop-filter:none}
     .topbar-inner,.app-shell,.literature-footer,.hero-inner,.toolbar-inner{max-width:var(--page-width);margin-inline:auto}
-    .brand {cursor:default;gap:.65rem;} .brand-logo{background:none;color:var(--navy);width:45px;height:45px;border-radius:0;} .brand-logo svg{width:44px;height:44px;}
+    .brand {cursor:pointer;gap:.65rem;text-decoration:none;color:inherit;} .brand:hover .brand-title{text-decoration:underline;text-underline-offset:3px;} .home-back{text-decoration:none;white-space:nowrap;} .home-back:hover{color:white;} .brand-logo{background:none;color:var(--navy);width:45px;height:45px;border-radius:0;} .brand-logo svg{width:44px;height:44px;}
     .brand-title{color:var(--ink);font-size:1.1rem;letter-spacing:-.02em} .brand-sub{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.07em;color:var(--navy);}
     .theme-switch{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--ink-muted)} .theme-switch select{font:inherit;padding:.45rem;background:var(--surface);color:var(--ink);border:1px solid var(--border)}
     .hero {padding:1.7rem 1rem 0;} .hero-inner{border-top:3px solid var(--navy);padding:1.3rem 0 1.55rem;display:grid;grid-template-columns:1fr 180px;gap:1.2rem;align-items:center;}
@@ -570,7 +570,8 @@
 
   <a class="skip no-print" href="#main-content">Přeskočit na obsah</a>
   <header class="topbar no-print"><div class="topbar-inner">
-    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="80" cy="80" r="58" stroke="currentColor" stroke-width="1.7"/><circle cx="80" cy="80" r="46" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 5"/><path d="M80 9v20m0 102v20M9 80h20m102 0h20M30 30l14 14m72 72 14 14m0-100-14 14M44 116l-14 14" stroke="currentColor" stroke-width="1.5"/><path d="M109 51 90 90 51 109 70 70Z" stroke="currentColor" stroke-width="2"/><path d="M109 51 90 90 70 70Z" fill="currentColor"/><circle cx="80" cy="80" r="3" fill="var(--surface)"/><path d="M76 15v-9l8 9V6" stroke="currentColor" stroke-width="1.4"/></svg></div><div><div class="brand-title" id="platform-name">digi schola ludus</div><div class="brand-sub" id="platform-sub">DIGITÁLNÍ ŠKOLA HROU</div></div></div>
+    <a class="brand" id="platform-home" href="https://hlistice.github.io/digi-schola-ludus-nahled/" aria-label="Zpět na úvod – digi schola ludus"><div class="brand-logo"><svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="80" cy="80" r="58" stroke="currentColor" stroke-width="1.7"/><circle cx="80" cy="80" r="46" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 5"/><path d="M80 9v20m0 102v20M9 80h20m102 0h20M30 30l14 14m72 72 14 14m0-100-14 14M44 116l-14 14" stroke="currentColor" stroke-width="1.5"/><path d="M109 51 90 90 51 109 70 70Z" stroke="currentColor" stroke-width="2"/><path d="M109 51 90 90 70 70Z" fill="currentColor"/><circle cx="80" cy="80" r="3" fill="var(--surface)"/><path d="M76 15v-9l8 9V6" stroke="currentColor" stroke-width="1.4"/></svg></div><div><div class="brand-title" id="platform-name">digi schola ludus</div><div class="brand-sub" id="platform-sub">DIGITÁLNÍ ŠKOLA HROU</div></div></a>
+    <a class="btn btn-soft home-back" id="home-back" href="https://hlistice.github.io/digi-schola-ludus-nahled/" aria-label="Zpět na úvod – digi schola ludus">← Zpět na úvod</a>
     <label class="theme-switch">Vzhled <select id="theme-select" onchange="setTheme(this.value)"><option value="dsl" selected>digi schola ludus</option><option value="school">Digitální studovna</option></select></label>
   </div></header>
   <div class="hero no-print"><div class="hero-inner"><div>
@@ -2024,6 +2025,9 @@ function printExtension(){const key=confirm('Přidat také vzorové řešení? O
       document.getElementById('theme-select').value=theme;
       document.getElementById('platform-name').textContent=theme==='school'?'Digitální studovna':'digi schola ludus';
       document.getElementById('platform-sub').textContent=theme==='school'?'MĚVG KLOBOUKY U BRNA':'DIGITÁLNÍ ŠKOLA HROU';
+      const homeUrl=theme==='school'?'https://gymklob.github.io/':'https://hlistice.github.io/digi-schola-ludus-nahled/';
+      const homeName=theme==='school'?'Digitální studovna':'digi schola ludus';
+      for(const id of ['platform-home','home-back']){const link=document.getElementById(id);link.href=homeUrl;link.setAttribute('aria-label','Zpět na úvod – '+homeName);}
     }
     function restoreDone(){
       SCENARIOS.forEach(x=>{if(STATE.done[x.id])checkScenario(x.id,x.ans);});
